@@ -12,4 +12,4 @@ Cây tài liệu khớp **1-1 với `src/`** theo 4 tầng tiếng Việt không
 | **04. Tầng 4 — Giao diện & 24/7** | [giao_dien_hmi_va_247.md](04_tang_4_giao_dien/giao_dien_hmi_va_247.md) | HMI 3 vai trò (Qt6 vs Kiosk), vận hành 24/7 trên Pi 4 |
 | **Quyết định Kiến trúc** | [0001_quyet_dinh_kien_truc.md](quyet_dinh_kien_truc/0001_quyet_dinh_kien_truc.md) | `ADR-001` đến `ADR-005` |
 
-Mọi ranh giới giữa 4 tầng và sự tách biệt `thi_giac_do_vat/` vs `thi_giac_khuon_mat/` được kiểm tra tự động bằng [`src/dung_chung/tests/test_ranh_gioi_kien_truc.py`](../src/dung_chung/tests/test_ranh_gioi_kien_truc.py).
+Mọi ranh giới giữa 4 tầng, sự tách biệt `thi_giac_do_vat/` vs `thi_giac_khuon_mat/`, **và việc 100% thư mục chức năng (19/19) đều có `README.md` đặc tả 6 mục + sơ đồ Mermaid** được kiểm tra tự động bằng [`src/dung_chung/tests/test_ranh_gioi_kien_truc.py`](../src/dung_chung/tests/test_ranh_gioi_kien_truc.py).

@@ -1,5 +1,7 @@
 # Tầng 3 — Cơ sở Dữ liệu Hợp nhất, Phân quyền & Kho Bằng chứng
 
+- **Lược đồ SQL thực thi được & ERD:** [`src/tang_3_du_lieu_bao_mat/co_so_du_lieu/schema_chuan.sql`](../../src/tang_3_du_lieu_bao_mat/co_so_du_lieu/schema_chuan.sql) · [README.md](../../src/tang_3_du_lieu_bao_mat/co_so_du_lieu/README.md)
+
 ## 1. Nguyên tắc "1 CSDL Quan hệ Duy nhất" (SQLite WAL)
 
 Tuyệt đối **không tách rời** `CSDL đồ vật` và `CSDL người dùng` thành 2 file độc lập. Toàn bộ chuỗi truy vết trách nhiệm (*Ai mượn món nào, lúc nào, ảnh nào, quản đốc nào giải tỏa*) nằm trong **1 file SQLite duy nhất** để đảm bảo khóa ngoại và tính nguyên tử (ACID) khi mất điện ngang.

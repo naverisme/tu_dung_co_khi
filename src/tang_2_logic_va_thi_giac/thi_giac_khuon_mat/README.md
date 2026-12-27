@@ -1,9 +1,35 @@
-# Thị giác Khuôn mặt (`thi_giac_khuon_mat/`)
+# Đặc tả Thị giác Khuôn mặt (`src/tang_2_logic_va_thi_giac/thi_giac_khuon_mat/`)
 
-Kênh xác thực người dùng **tùy chọn, phụ trợ** đứng sau kênh chính **RFID/QR + PIN**.
+## 1. Mục đích & Ranh giới
+- **Mục đích:** Cung cấp kênh xác thực sinh trắc học **phụ trợ, tùy chọn** đứng sau kênh xác thực chính **RFID/QR + PIN**.
+- **Ranh giới:** **Cấm** import `thi_giac_do_vat/`, Tầng 1, Tầng 3, Tầng 4 hoặc FastAPI.
 
-- Mặc định **TẮT** (`DisabledFaceVerifier`, fail-closed) để đảm bảo ổn định xưởng cơ khí (khẩu trang, kính bảo hộ, dầu mỡ, ngược sáng) và tiết kiệm RAM/CPU trên Raspberry Pi 4.
-- Nếu bật sau này, **bắt buộc chạy tuần tự khi cửa tủ đã đóng** và giải phóng mô hình trước khi chạy `thi_giac_do_vat/`.
-- Cấm import `thi_giac_do_vat/`, Tầng 1, Tầng 3 hoặc Tầng 4.
-- `adapter.py` — Hợp đồng `FaceVerificationResult`, `FaceVerifier` và `DisabledFaceVerifier`.
-- `tests/` — `test_thi_giac_khuon_mat.py`.
+## 2. Đặc tính & Hợp đồng Dữ liệu
+- **`FaceVerificationResult(frozen=True)`:** `verified: bool`, `user_id: str | None`, `confidence: float`, `reason: str`.
+- **`FaceVerifier(Protocol)`:** hàm `verify(frame_bgr) -> FaceVerificationResult`.
+- **Mặc định hệ thống:** `DisabledFaceVerifier` (luôn trả `verified=False`, `reason="FACE_AUTH_DISABLED_USE_RFID_PIN"`).
+
+## 3. Logic Cốt lõi
+1. **Không thay thế RFID/PIN:** môi trường xưởng cơ khí có khẩu trang, kính bảo hộ, dầu mỡ và ngược sáng khiến Face AI có tỷ lệ từ chối sai cao → luôn giữ fallback PIN/thẻ.
+2. **Chạy tuần tự tuyệt đối trên Pi 4:** nếu bật sau này, chỉ được nạp mô hình và chạy lúc cửa tủ đã đóng (trước khi mở phiên); **giải phóng bộ nhớ ngay** trước khi chạy `thi_giac_do_vat/` để tránh quá tải RAM và nóng SoC.
+3. **Fail-Closed:** chưa nạp model hoặc độ tin cậy dưới ngưỡng đều trả `verified=False`.
+
+## 4. Quy trình Hoạt động
+```mermaid
+flowchart LR
+    CARD["Buoc 1: RFID + PIN tai tu"] --> CFG{"Co bat Face AI?"}
+    CFG -->|"Khong (mac dinh)"| OK["Vao phien ngay"]
+    CFG -->|"Co (chay tuan tu)"| VER["FaceVerifier.verify(frame)"]
+    VER -->|"verified=True"| REL["Giai phong RAM -> Vao phien"]
+    VER -->|"verified=False"| FB["Fallback PIN / Tu choi (E301)"]
+```
+
+## 5. Xử lý Lỗi & Chế độ An toàn
+| Mã lỗi | Tình huống | Hành động |
+| :---: | :--- | :--- |
+| `E301` | Khuôn mặt không khớp hoặc `FACE_AUTH_DISABLED` | Từ chối xác thực, chuyển về fallback RFID/PIN |
+| `E105` | Chưa có file model / ánh sáng ngược quá mức | Fail-closed, không tự cho qua |
+
+## 6. Cấu trúc File & Kiểm chứng
+- `adapter.py` — `FaceVerificationResult`, `FaceVerifier`, `DisabledFaceVerifier`.
+- `tests/test_thi_giac_khuon_mat.py` — kiểm thử hành vi fail-closed mặc định.

@@ -19,8 +19,9 @@ src/                                    docs/
 │   ├── reconciliation.py
 │   └── service.py
 ├── tang_3_du_lieu_bao_mat/ <── 1-1 ──> ├── 03_tang_3_du_lieu_bao_mat/ (CSDL, RBAC, Mã lỗi)
-│   ├── ledger.py, profile_store.py
+│   ├── co_so_du_lieu/      (schema_chuan.sql + ERD + Trigger)
 │   ├── bao_mat/, bang_chung/
+│   ├── ledger.py, profile_store.py
 │   └── tests/
 └── tang_4_giao_dien/       <── 1-1 ──> ├── 04_tang_4_giao_dien/      (HMI 3 vai trò, 24/7 Ops)
     ├── kiosk_cong_nhan/              (màn hình mượn/trả tại tủ)
@@ -41,7 +42,7 @@ src/                                    docs/
 | **Giao tiếp PLC (Bảo mật • Logic • Lựa chọn)** | [`src/tang_1_phan_cung/plc/`](src/tang_1_phan_cung/plc/README.md) | [giao_tiep_plc.md](docs/01_tang_1_phan_cung/giao_tiep_plc.md) |
 | **Camera, đèn LED, RFID/PIN, cảm biến** | [`src/tang_1_phan_cung/`](src/tang_1_phan_cung/README.md) | [camera_cam_bien_rfid.md](docs/01_tang_1_phan_cung/camera_cam_bien_rfid.md) |
 | **Quy trình Mượn/Trả & Xử lý mọi lỗi** | [`src/tang_2_logic_va_thi_giac/`](src/tang_2_logic_va_thi_giac/README.md) | [quy_trinh_muon_tra_va_loi.md](docs/02_tang_2_logic_va_thi_giac/quy_trinh_muon_tra_va_loi.md) |
-| **CSDL SQLite WAL, RBAC & Mã lỗi E1xx–E5xx** | [`src/tang_3_du_lieu_bao_mat/`](src/tang_3_du_lieu_bao_mat/README.md) | [csdl_va_phan_quyen.md](docs/03_tang_3_du_lieu_bao_mat/csdl_va_phan_quyen.md) · [bang_ma_loi.md](docs/03_tang_3_du_lieu_bao_mat/bang_ma_loi.md) |
+| **CSDL SQLite WAL, RBAC & Mã lỗi E1xx–E5xx** | [`src/tang_3_du_lieu_bao_mat/co_so_du_lieu/`](src/tang_3_du_lieu_bao_mat/co_so_du_lieu/README.md) · [`bao_mat/`](src/tang_3_du_lieu_bao_mat/bao_mat/README.md) | [csdl_va_phan_quyen.md](docs/03_tang_3_du_lieu_bao_mat/csdl_va_phan_quyen.md) · [bang_ma_loi.md](docs/03_tang_3_du_lieu_bao_mat/bang_ma_loi.md) |
 | **Giao diện web offline & giả lập Pi 4** | [`src/tang_4_giao_dien/`](src/tang_4_giao_dien/README.md) | [giao_dien_hmi_va_247.md](docs/04_tang_4_giao_dien/giao_dien_hmi_va_247.md) |
 | **Sơ đồ tổng thể & Lộ trình phát triển** | [`src/dung_chung/`](src/dung_chung/) | [docs/README.md](docs/README.md) · [docs/LO_TRINH.md](docs/LO_TRINH.md) |
 

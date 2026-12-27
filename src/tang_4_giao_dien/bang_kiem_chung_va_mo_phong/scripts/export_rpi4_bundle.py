@@ -62,6 +62,7 @@ def export_bundle(output_path: Path, root: Path = ROOT, include_real_samples: bo
     code_files: list[Path] = [
         root / "requirements-rpi4.txt",
         root / "pyproject.toml",
+        root / "src" / "tang_3_du_lieu_bao_mat" / "co_so_du_lieu" / "schema_chuan.sql",
         root / "src" / "tang_4_giao_dien" / "bang_kiem_chung_va_mo_phong" / "static" / "v2_quantity.html",
     ]
     for path in sorted((root / "src").rglob("*.py")):

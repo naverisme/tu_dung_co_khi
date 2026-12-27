@@ -1,5 +1,7 @@
 """Kiem thu luu tru profile nguyen tu, phat hien sua len checksum va so cai SQLite."""
 
+import sqlite3
+
 import cv2
 import numpy as np
 import pytest
@@ -7,6 +9,7 @@ import pytest
 from src.dung_chung.types import PocketSpec, PocketState, ReconciliationDecisionV2, ReconciliationStatus, StorageMode
 from src.tang_2_logic_va_thi_giac.thi_giac_do_vat.material_verifier import MaterialVerifierV2
 from src.tang_2_logic_va_thi_giac.thi_giac_do_vat.pocket_evaluator import build_tray_profile_v2, inspect_tray_v2
+from src.tang_3_du_lieu_bao_mat.co_so_du_lieu import apply_standard_schema
 from src.tang_3_du_lieu_bao_mat.ledger import CustodyLedgerV2
 from src.tang_3_du_lieu_bao_mat.profile_store import (
     list_saved_profiles_v2,
@@ -120,3 +123,50 @@ def test_ledger_records_and_resolves_discrepancy(tmp_path):
     resolved = ledger.resolve_discrepancy(disc_id, "SUP01", "MARK_LOST", "Da kiem ke")
     assert resolved["action"] == "MARK_LOST"
     assert ledger.get_tray_summary("T1")["open_discrepancy_count"] == 0
+
+
+def test_standard_database_schema_enforces_single_flight_and_append_only(tmp_path):
+    db_file = tmp_path / "standard_cabinet.sqlite3"
+    conn = sqlite3.connect(str(db_file))
+    try:
+        apply_standard_schema(conn)
+        ts = "2026-12-27T04:00:00Z"
+        conn.execute(
+            "INSERT INTO users (user_id, employee_code, full_name, role, created_at_utc, updated_at_utc) "
+            "VALUES ('U1', 'NV001', 'Nguyen Van A', 'OPERATOR', ?, ?)",
+            (ts, ts),
+        )
+        conn.execute(
+            "INSERT INTO trays (tray_id, display_name, storage_mode, status, updated_at_utc) "
+            "VALUES ('T1', 'Khay Co Le', 'SLOT_TRAY', 'ACTIVE', ?)",
+            (ts,),
+        )
+        # Single-Flight Lock rejects lock_id != 1
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO active_sessions (lock_id, op_session_id, user_id, tray_id, intent, state, "
+                "started_at_utc, deadline_utc, updated_at_utc) VALUES (2, 'S2', 'U1', 'T1', 'BORROW', 'OPEN', ?, ?, ?)",
+                (ts, ts, ts),
+            )
+        conn.execute(
+            "INSERT INTO transactions (tx_id, op_session_id, tray_id, user_id, profile_version, status, "
+            "plc_rotation_allowed, borrowed_pockets_json, returned_pockets_json, metrics_json, created_at_utc) "
+            "VALUES ('TX1', 'S1', 'T1', 'U1', 1, 'PASS', 1, '[\"P1\"]', '[]', '{}', ?)",
+            (ts,),
+        )
+        conn.execute(
+            "INSERT INTO audit_logs (event_at_utc, actor_user_id, actor_role, channel, client_ip, action, "
+            "target_type, target_id, prev_hash, row_hash) VALUES (?, 'U1', 'OPERATOR', 'KIOSK_LOCAL', "
+            "'127.0.0.1', 'BORROW', 'TRAY', 'T1', '0', 'abc')",
+            (ts,),
+        )
+        with pytest.raises(sqlite3.IntegrityError, match="APPEND_ONLY_TABLE_TRANSACTIONS"):
+            conn.execute("UPDATE transactions SET status = 'TAMPERED' WHERE tx_id = 'TX1'")
+        with pytest.raises(sqlite3.IntegrityError, match="APPEND_ONLY_TABLE_TRANSACTIONS"):
+            conn.execute("DELETE FROM transactions WHERE tx_id = 'TX1'")
+        with pytest.raises(sqlite3.IntegrityError, match="APPEND_ONLY_TABLE_AUDIT"):
+            conn.execute("UPDATE audit_logs SET action = 'TAMPERED' WHERE seq = 1")
+        with pytest.raises(sqlite3.IntegrityError, match="APPEND_ONLY_TABLE_AUDIT"):
+            conn.execute("DELETE FROM audit_logs WHERE seq = 1")
+    finally:
+        conn.close()

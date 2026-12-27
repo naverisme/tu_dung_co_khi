@@ -141,3 +141,31 @@ def test_docs_tree_layer_readmes_and_drawio_files_are_valid() -> None:
         root_el = ET.fromstring((ROOT / rel).read_text(encoding="utf-8"))
         diagrams = root_el.findall("diagram")
         assert len(diagrams) == 2, f"Expected 2 pages in {rel}, got {len(diagrams)}"
+
+
+def test_every_src_module_folder_has_complete_vietnamese_spec() -> None:
+    ignored_names = {"__pycache__", "tests", "scripts", "static"}
+    missing_readme: list[str] = []
+    incomplete_spec: list[str] = []
+    checked = 0
+
+    for folder in sorted(p for p in SRC.rglob("*") if p.is_dir()):
+        if any(part in ignored_names for part in folder.relative_to(SRC).parts):
+            continue
+        checked += 1
+        readme = folder / "README.md"
+        rel = folder.relative_to(ROOT).as_posix()
+        if not readme.is_file():
+            missing_readme.append(rel)
+            continue
+        text = readme.read_text(encoding="utf-8")
+        missing_bits = [
+            token for token in ("## 1. Mục đích", "## 2. Đặc tính", "## 3. Logic", "## 4. Quy trình", "## 5. Xử lý Lỗi", "```mermaid")
+            if token not in text
+        ]
+        if missing_bits:
+            incomplete_spec.append(f"{rel}: missing {missing_bits}")
+
+    assert checked >= 19, f"Expected >= 19 module folders, got {checked}"
+    assert not missing_readme, "Folders missing README.md:\n" + "\n".join(missing_readme)
+    assert not incomplete_spec, "Incomplete module specs:\n" + "\n".join(incomplete_spec)
