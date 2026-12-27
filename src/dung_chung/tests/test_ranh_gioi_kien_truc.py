@@ -202,16 +202,25 @@ def test_no_stale_legacy_references_in_docs() -> None:
 
 def test_low_level_sub_specs_exist_with_test_matrices() -> None:
     expected_sub_specs = (
+        "src/dung_chung/dac_ta_chuan_hop_dong_va_kiem_toan.md",
         "src/tang_1_phan_cung/plc/dac_ta_plc_worker_va_giao_thuc.md",
         "src/tang_1_phan_cung/camera/dac_ta_chup_dong_bo_va_kiem_dinh_anh.md",
         "src/tang_1_phan_cung/xac_thuc_the/dac_ta_doc_the_rfid_qr_pin.md",
         "src/tang_1_phan_cung/cam_bien/dac_ta_loadcell_va_giam_sat_ups.md",
         "src/tang_2_logic_va_thi_giac/quy_trinh/dac_ta_w1_session_fsm.md",
         "src/tang_2_logic_va_thi_giac/quy_trinh/dac_ta_w2_setup_va_w3_ngoai_le.md",
+        "src/tang_2_logic_va_thi_giac/quy_trinh/dac_ta_w4_nhap_hang_va_kiem_ke.md",
+        "src/tang_2_logic_va_thi_giac/quy_trinh/dac_ta_w5_quan_ly_nguoi_dung.md",
         "src/tang_2_logic_va_thi_giac/thi_giac_do_vat/dac_ta_toi_uu_pi4_va_optical_drift.md",
+        "src/tang_2_logic_va_thi_giac/thi_giac_khuon_mat/dac_ta_dang_ky_va_xac_thuc_khuon_mat.md",
         "src/tang_3_du_lieu_bao_mat/co_so_du_lieu/dac_ta_migration_va_backup_247.md",
         "src/tang_3_du_lieu_bao_mat/bao_mat/dac_ta_xac_thuc_rbac_va_audit_chain.md",
+        "src/tang_3_du_lieu_bao_mat/bang_chung/dac_ta_luu_tru_va_don_dia_bang_chung.md",
         "src/tang_4_giao_dien/dac_ta_hmi_va_van_hanh_247_pi4.md",
+        "src/tang_4_giao_dien/kiosk_cong_nhan/dac_ta_luong_man_hinh_kiosk.md",
+        "src/tang_4_giao_dien/giam_sat_quan_doc/dac_ta_luong_giam_sat_va_bao_cao.md",
+        "src/tang_4_giao_dien/ky_su_setup_va_bao_tri/dac_ta_luong_setup_va_chan_doan.md",
+        "src/tang_4_giao_dien/bang_kiem_chung_va_mo_phong/dac_ta_kich_ban_gia_lap_va_dong_goi_pi4.md",
     )
     missing = [rel for rel in expected_sub_specs if not (ROOT / rel).is_file()]
     assert not missing, "Missing sub-specifications:\n" + "\n".join(missing)

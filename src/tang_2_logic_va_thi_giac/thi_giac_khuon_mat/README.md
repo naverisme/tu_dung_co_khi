@@ -33,3 +33,4 @@ flowchart LR
 ## 6. Cấu trúc File & Kiểm chứng
 - `adapter.py` — `FaceVerificationResult`, `FaceVerifier`, `DisabledFaceVerifier`.
 - `tests/test_thi_giac_khuon_mat.py` — kiểm thử hành vi fail-closed mặc định.
+- Đặc tả con mức phát triển: [`dac_ta_dang_ky_va_xac_thuc_khuon_mat.md`](dac_ta_dang_ky_va_xac_thuc_khuon_mat.md) (`TC-FACE-01..06`).

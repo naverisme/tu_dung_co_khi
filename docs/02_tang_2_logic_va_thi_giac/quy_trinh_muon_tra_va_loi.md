@@ -82,7 +82,7 @@ Khi `VISION_RECONCILE` chạy `reconcile_slot_transaction(...)`, quyết định
 5. **`UNDECLARED_SWAP_DETECTED` / `QUANTITY_MISMATCH`** — hốc tĩnh `≠ VACANT` đổi hình thái hoặc khác ý định `DECLARED`.
 6. **`MATERIAL_SPOOF_SUSPECTED`** — Tầng 2 phủ quyết vật giả (không bao giờ đè lên bước 1–3). Nếu vượt qua cả 6 bước → **`PASS`** (`ledger_committed = True`, `carousel_rotation_allowed = True`).
 
-Xem ma trận chuyển trạng thái đầy đủ 11 trạng thái của `W1` và tiêu chí cổng `W2/W3` tại [`src/tang_2_logic_va_thi_giac/quy_trinh/README.md`](../../src/tang_2_logic_va_thi_giac/quy_trinh/README.md).
+Xem ma trận chuyển trạng thái đầy đủ 11 trạng thái của `W1`, tiêu chí cổng `W2/W3`, cùng các quy trình quản trị **W4 (Nhập hàng, Xuất hủy, Kiểm kê)** và **W5 (Thêm người, Đổi quyền, Nghỉ việc)** tại [`src/tang_2_logic_va_thi_giac/quy_trinh/README.md`](../../src/tang_2_logic_va_thi_giac/quy_trinh/README.md), [`dac_ta_w4_nhap_hang_va_kiem_ke.md`](../../src/tang_2_logic_va_thi_giac/quy_trinh/dac_ta_w4_nhap_hang_va_kiem_ke.md) và [`dac_ta_w5_quan_ly_nguoi_dung.md`](../../src/tang_2_logic_va_thi_giac/quy_trinh/dac_ta_w5_quan_ly_nguoi_dung.md).
 
 ---
 

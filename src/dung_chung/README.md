@@ -35,3 +35,4 @@ flowchart LR
 - `types.py`, `error_codes.py`, `__init__.py`
 - `scripts/kiem_toan_ma_nguon.py` — chạy `python src/dung_chung/scripts/kiem_toan_ma_nguon.py`.
 - `tests/test_ranh_gioi_kien_truc.py` — chạy `python -m pytest src/dung_chung/tests/ -q`.
+- Đặc tả con mức phát triển: [`dac_ta_chuan_hop_dong_va_kiem_toan.md`](dac_ta_chuan_hop_dong_va_kiem_toan.md) (`TC-COM-01..06`).

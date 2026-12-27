@@ -15,7 +15,7 @@ src/                                    docs/
 ├── tang_2_logic_va_thi_giac/ <─ 1-1 ─> ├── 02_tang_2_logic_va_thi_giac/ (Mượn/Trả, Setup, Thị giác)
 │   ├── thi_giac_do_vat/    (+ scripts, tests — kiểm đếm & chống vật giả)
 │   ├── thi_giac_khuon_mat/ (+ tests — tùy chọn xác thực phụ)
-│   ├── quy_trinh/          (W1 FSM, W2 Setup, W3 Sai lệch)
+│   ├── quy_trinh/          (W1 FSM, W2 Setup, W3 Sai lệch, W4 Nhập/Kiểm kê, W5 Người dùng)
 │   ├── reconciliation.py
 │   └── service.py
 ├── tang_3_du_lieu_bao_mat/ <── 1-1 ──> ├── 03_tang_3_du_lieu_bao_mat/ (CSDL, RBAC, Mã lỗi)

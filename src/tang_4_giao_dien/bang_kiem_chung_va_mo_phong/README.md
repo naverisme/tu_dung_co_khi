@@ -35,3 +35,4 @@ flowchart LR
 - `scripts/`: `run_sim_server.py`, `export_rpi4_bundle.py`
 - `tests/test_giao_dien_va_mo_phong.py` — 8 ca kiểm thử API, UI offline, bundle và 11 kịch bản giả lập.
 - Chạy server kiểm chứng: `python run_server.py` (mở `http://127.0.0.1:8000/v2-quantity`).
+- Đặc tả con mức phát triển: [`dac_ta_kich_ban_gia_lap_va_dong_goi_pi4.md`](dac_ta_kich_ban_gia_lap_va_dong_goi_pi4.md) (`TC-SIM-01..06`).

@@ -104,7 +104,7 @@ CREATE TABLE IF NOT EXISTS active_sessions (
     op_session_id       TEXT NOT NULL UNIQUE,
     user_id             TEXT NOT NULL REFERENCES users(user_id),
     tray_id             TEXT REFERENCES trays(tray_id),
-    intent              TEXT NOT NULL CHECK (intent IN ('BORROW','RETURN','INSPECT_ONLY')),
+    intent              TEXT NOT NULL CHECK (intent IN ('BORROW','RETURN','INSPECT_ONLY','RESTOCK','SCRAP_REMOVE','CYCLE_COUNT')),
     state               TEXT NOT NULL,
     retry_fix_count     INTEGER NOT NULL DEFAULT 0,
     before_evidence_id  TEXT REFERENCES evidence_files(evidence_id),

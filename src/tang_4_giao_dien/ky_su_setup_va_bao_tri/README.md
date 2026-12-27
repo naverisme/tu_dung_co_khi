@@ -38,3 +38,4 @@ flowchart LR
 
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung thiết kế chờ triển khai ở Giai đoạn 4 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
+- Đặc tả con mức phát triển: [`dac_ta_luong_setup_va_chan_doan.md`](dac_ta_luong_setup_va_chan_doan.md) (`TC-UI-ENG-01..06`).

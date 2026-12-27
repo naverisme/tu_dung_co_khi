@@ -1,13 +1,15 @@
 # Đặc tả Quy trình Nghiệp vụ (`src/tang_2_logic_va_thi_giac/quy_trinh/`)
 
 ## 1. Mục đích & Ranh giới
-- **Mục đích:** Bao bọc lõi kiểm định và phần cứng bằng 3 máy trạng thái nghiệp vụ tách biệt: **W1 Mượn/Trả (`Session FSM`)**, **W2 Cài đặt & Hiệu chỉnh (`Setup`)**, và **W3 Ngoại lệ & Giải tỏa (`Discrepancy`)**.
+- **Mục đích:** Bao bọc lõi kiểm định và phần cứng bằng 5 quy trình nghiệp vụ tách biệt: **W1 Mượn/Trả (`Session FSM`)**, **W2 Cài đặt & Hiệu chỉnh (`Setup`)**, **W3 Ngoại lệ & Giải tỏa (`Discrepancy`)**, **W4 Nhập hàng / Xuất hủy / Kiểm kê (`Inventory`)**, và **W5 Vòng đời Người dùng (`User Lifecycle`)**.
 - **Ranh giới:** Chỉ phân hệ này được phép nối Tầng 1 (`plc/`, `camera/`, `xac_thuc_the/`), Thị giác (`thi_giac_do_vat/`) và Tầng 3 (`ledger.py`, `bao_mat/`, `bang_chung/`) thành giao dịch hoàn chỉnh.
 
 ## 2. Đặc tính & Hợp đồng Dữ liệu
-- **W1 (`active_sessions`):** khóa cứng ở mức SQLite với `lock_id = 1` — tối đa **1 phiên mở tủ duy nhất**. Mọi chuyển trạng thái ghi kèm `deadline_utc` và `retry_fix_count`.
+- **W1 (`active_sessions`):** khóa cứng ở mức SQLite với `lock_id = 1` — tối đa **1 phiên mở tủ duy nhất** (dùng chung cho cả `W1` và `W4`). Mọi chuyển trạng thái ghi kèm `deadline_utc` và `retry_fix_count`.
 - **W2 (`tray_profile_versions`):** vòng đời `MAINTENANCE_MODE → DRAFT → DRY-RUN → VERIFIED → PUBLISH vN → ARCHIVED` (hoặc `ROLLBACK` về `v(N-1)`).
 - **W3 (`discrepancies`):** hành động giải tỏa khớp `CustodyLedgerV2`: `ACCEPT_OBSERVED_STATE`, `KEEP_LEDGER_STATE`, `MARK_LOST` kèm `supervisor_id` và `note` không rỗng.
+- **W4 (`RESTOCK`, `SCRAP_REMOVE`, `CYCLE_COUNT`):** bắt buộc `SUPERVISOR`/`ADMIN`, `Re-Auth (60s)`, `127.0.0.1`, và kiểm kê lệch sinh phiếu `W3` (không tự xóa nợ).
+- **W5 (`users`, `auth_sessions`):** `ONBOARD → ACTIVE → SUSPENDED → OFFBOARDED`, khóa `Zero Hard-Delete` và `LAST_ADMIN_GUARD`.
 
 ## 3. Logic Cốt lõi
 
@@ -81,4 +83,4 @@ stateDiagram-v2
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung triển khai Giai đoạn 3 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Mã đối soát đã chạy thật: [`../reconciliation.py`](../reconciliation.py) · Tài liệu tổng: [quy_trinh_muon_tra_va_loi.md](../../../docs/02_tang_2_logic_va_thi_giac/quy_trinh_muon_tra_va_loi.md).
-- Đặc tả con mức phát triển: [`dac_ta_w1_session_fsm.md`](dac_ta_w1_session_fsm.md) (`TC-W1-01..10`) · [`dac_ta_w2_setup_va_w3_ngoai_le.md`](dac_ta_w2_setup_va_w3_ngoai_le.md) (`TC-W2-01..06`, `TC-W3-01..06`).
+- Đặc tả con mức phát triển: [`dac_ta_w1_session_fsm.md`](dac_ta_w1_session_fsm.md) (`TC-W1-01..10`) · [`dac_ta_w2_setup_va_w3_ngoai_le.md`](dac_ta_w2_setup_va_w3_ngoai_le.md) (`TC-W2-01..06`, `TC-W3-01..06`) · [`dac_ta_w4_nhap_hang_va_kiem_ke.md`](dac_ta_w4_nhap_hang_va_kiem_ke.md) (`TC-W4-01..08`) · [`dac_ta_w5_quan_ly_nguoi_dung.md`](dac_ta_w5_quan_ly_nguoi_dung.md) (`TC-W5-01..08`).

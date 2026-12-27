@@ -53,3 +53,4 @@ flowchart LR
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung mở rộng cho Giai đoạn 2 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Kết hợp với `../profile_store.py` (đã có test phát hiện sửa lén `checksum` trong `../tests/test_du_lieu_va_profile.py`).
+- Đặc tả con mức phát triển: [`dac_ta_luu_tru_va_don_dia_bang_chung.md`](dac_ta_luu_tru_va_don_dia_bang_chung.md) (`TC-EV-01..06`).

@@ -148,6 +148,19 @@ def test_standard_database_schema_enforces_single_flight_and_append_only(tmp_pat
                 "started_at_utc, deadline_utc, updated_at_utc) VALUES (2, 'S2', 'U1', 'T1', 'BORROW', 'OPEN', ?, ?, ?)",
                 (ts, ts, ts),
             )
+        # W4 inventory intent ('RESTOCK') is accepted with lock_id = 1; unknown intent is rejected
+        conn.execute(
+            "INSERT INTO active_sessions (lock_id, op_session_id, user_id, tray_id, intent, state, "
+            "started_at_utc, deadline_utc, updated_at_utc) VALUES (1, 'S-W4', 'U1', 'T1', 'RESTOCK', 'DOOR_OPEN', ?, ?, ?)",
+            (ts, ts, ts),
+        )
+        conn.execute("DELETE FROM active_sessions WHERE lock_id = 1")
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO active_sessions (lock_id, op_session_id, user_id, tray_id, intent, state, "
+                "started_at_utc, deadline_utc, updated_at_utc) VALUES (1, 'S-BAD', 'U1', 'T1', 'INVALID_OP', 'OPEN', ?, ?, ?)",
+                (ts, ts, ts),
+            )
         conn.execute(
             "INSERT INTO transactions (tx_id, op_session_id, tray_id, user_id, profile_version, status, "
             "plc_rotation_allowed, borrowed_pockets_json, returned_pockets_json, metrics_json, created_at_utc) "
