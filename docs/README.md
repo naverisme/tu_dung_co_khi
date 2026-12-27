@@ -1,33 +1,15 @@
 # Bản đồ Tài liệu · Tủ Dụng cụ Cơ khí Thông minh (Raspberry Pi 4)
 
-Đây là **điểm vào duy nhất** của toàn bộ tài liệu kỹ thuật dự án. Để tránh phân tán và lạc hướng khi mở rộng, tài liệu phần mềm được tổ chức chặt chẽ theo **4 tầng cốt lõi**, mỗi tầng tách rõ **lý thuyết → quy trình → xử lý lỗi → cấu hình**.
+Cây tài liệu khớp **1-1 với `src/`** theo 4 tầng tiếng Việt không dấu để tra cứu và mở rộng không bị lạc.
 
----
-
-## 1. Tài liệu Kiến trúc Phần mềm (Chính — `docs/software/`)
-
-| Tầng / Nhóm | Tài liệu | Nội dung cốt lõi |
+| Tầng / Nhóm | Tài liệu | Nội dung chính |
 | :--- | :--- | :--- |
-| **Theo dõi tiến độ** | [ROADMAP.md](ROADMAP.md) | Checklist đầu việc đã xong và cần xây dựng theo từng tầng |
-| **00. Kiến trúc tổng thể** | [system-overview.md](software/00-architecture/system-overview.md) | Bản đồ 4 tầng + 8 mặt phẳng tủ công nghiệp, 6 luật liên kết cứng, sơ đồ Mermaid |
-| **00. Sơ đồ gốc (.drawio)** | [industrial_cabinet_architecture.drawio](software/00-architecture/diagrams/industrial_cabinet_architecture.drawio)<br>[plc_layer_architecture.drawio](software/00-architecture/diagrams/plc_layer_architecture.drawio) | File gốc mở/sửa trực tiếp trên [app.diagrams.net](https://app.diagrams.net/) |
-| **01. Tầng Thiết bị & PLC** | [plc-communication.md](software/01-hardware-layer/plc-communication.md)<br>[camera-sensors-rfid.md](software/01-hardware-layer/camera-sensors-rfid.md) | Bảo mật/Logic/Lựa chọn PLC, bản đồ thanh ghi Single-Writer, Camera, RFID, LoadCell, Cabinet I/O |
-| **02. Tầng Logic Vận hành** | [workflows-borrow-return.md](software/02-operation-logic/workflows-borrow-return.md)<br>[setup-and-vision.md](software/02-operation-logic/setup-and-vision.md) | Máy trạng thái mượn/trả, ma trận xử lý mọi lỗi, quy trình Setup `DRAFT → ACTIVE`, Vision đa tầng |
-| **03. Dữ liệu & Bảo mật** | [database-and-rbac.md](software/03-data-and-security/database-and-rbac.md)<br>[error-codes.md](software/03-data-and-security/error-codes.md) | Schema SQLite WAL (`synchronous=FULL`), phân quyền 4 vai trò, Audit chuỗi băm, mã lỗi `E1xx–E5xx` |
-| **04. Giao diện & 24/7 Ops** | [hmi-and-ops.md](software/04-user-interface/hmi-and-ops.md) | HMI công nghiệp 3 vai trò (Qt6 vs Kiosk), vận hành 24/7 trên Pi 4 (OverlayFS, Watchdog, Backup, OTA A/B) |
-| **Quyết định Kiến trúc** | [0001-architecture-decisions.md](software/decisions/0001-architecture-decisions.md) | 5 quyết định kỹ thuật (`ADR-001` đến `ADR-005`) ghi rõ lý do chọn/loại phương án |
+| **Lộ trình công việc** | [LO_TRINH.md](LO_TRINH.md) | Checklist tiến độ từng tầng từ lõi hiện tại đến chạy 24/7 trên Pi 4 |
+| **00. Kiến trúc tổng thể** | [tong_quan_he_thong.md](00_kien_truc_tong_the/tong_quan_he_thong.md)<br>[industrial_cabinet_architecture.drawio](00_kien_truc_tong_the/so_do/industrial_cabinet_architecture.drawio)<br>[plc_layer_architecture.drawio](00_kien_truc_tong_the/so_do/plc_layer_architecture.drawio) | Bản đồ 4 tầng + 8 mặt phẳng, 6 luật liên kết cứng, 2 file sơ đồ gốc `.drawio` |
+| **01. Tầng 1 — Phần cứng** | [giao_tiep_plc.md](01_tang_1_phan_cung/giao_tiep_plc.md)<br>[camera_cam_bien_rfid.md](01_tang_1_phan_cung/camera_cam_bien_rfid.md) | PLC (Bảo mật • Logic • Lựa chọn), bản đồ thanh ghi, Camera, RFID, LoadCell |
+| **02. Tầng 2 — Logic & Thị giác** | [quy_trinh_muon_tra_va_loi.md](02_tang_2_logic_va_thi_giac/quy_trinh_muon_tra_va_loi.md)<br>[quy_trinh_setup_va_thi_giac.md](02_tang_2_logic_va_thi_giac/quy_trinh_setup_va_thi_giac.md) | Lý thuyết phiên, quy trình Mượn/Trả, ma trận xử lý mọi lỗi, Setup & Thị giác |
+| **03. Tầng 3 — Dữ liệu & Bảo mật** | [csdl_va_phan_quyen.md](03_tang_3_du_lieu_bao_mat/csdl_va_phan_quyen.md)<br>[bang_ma_loi.md](03_tang_3_du_lieu_bao_mat/bang_ma_loi.md) | 1 SQLite WAL (`synchronous=FULL`), RBAC 4 vai trò, Audit chuỗi băm, mã lỗi `E1xx–E5xx` |
+| **04. Tầng 4 — Giao diện & 24/7** | [giao_dien_hmi_va_247.md](04_tang_4_giao_dien/giao_dien_hmi_va_247.md) | HMI 3 vai trò (Qt6 vs Kiosk), vận hành 24/7 trên Pi 4 |
+| **Quyết định Kiến trúc** | [0001_quyet_dinh_kien_truc.md](quyet_dinh_kien_truc/0001_quyet_dinh_kien_truc.md) | `ADR-001` đến `ADR-005` |
 
----
-
-## 2. Quy ước Lưu trữ Sơ đồ & Tài liệu
-
-- **Sơ đồ để xem nhanh trên GitHub:** nhúng trực tiếp bằng khối `mermaid` trong các file `.md`.
-- **Sơ đồ kỹ thuật chi tiết để chỉnh sửa:** lưu file gốc `.drawio` trong [`software/00-architecture/diagrams/`](software/00-architecture/diagrams/).
-- **Quyết định thay đổi kiến trúc:** luôn ghi thêm một mục ADR mới vào `software/decisions/` thay vì sửa ngầm thiết kế.
-- **Bảo vệ ranh giới module:** mọi luật liên kết được khóa tự động bởi [`tests/test_architecture_boundaries.py`](../tests/test_architecture_boundaries.py).
-
----
-
-## 3. Lưu trữ Nguyên mẫu Cũ
-
-Bộ tài liệu phân tích nhóm 8 trụ cột DCA cũ (`docs/dca/` & `docs-clarifications.md`) đã được cất gọn khỏi cây làm việc chính vào `.archive/legacy_v1_prototype/docs_dca/` (local) và vẫn lưu giữ nguyên vẹn trong lịch sử Git (commit `e8bc0eb` và `4d4a7e7`) để tránh gây nhầm lẫn với kiến trúc 4 tầng hiện hành.
+Mọi ranh giới giữa 4 tầng và sự tách biệt `thi_giac_do_vat/` vs `thi_giac_khuon_mat/` được kiểm tra tự động bằng [`src/dung_chung/tests/test_ranh_gioi_kien_truc.py`](../src/dung_chung/tests/test_ranh_gioi_kien_truc.py).

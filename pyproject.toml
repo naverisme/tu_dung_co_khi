@@ -31,5 +31,5 @@ ai = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["src"]
 pythonpath = ["."]

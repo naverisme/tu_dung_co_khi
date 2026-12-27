@@ -1,0 +1,127 @@
+"""Kiem thu tu dong khoa chat ranh gioi 4 tang, tach thi giac do vat/khuon mat va docs."""
+
+import ast
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[3]
+SRC = ROOT / "src"
+
+EXPECTED_TOP_PACKAGES = {
+    "dung_chung",
+    "tang_1_phan_cung",
+    "tang_2_logic_va_thi_giac",
+    "tang_3_du_lieu_bao_mat",
+    "tang_4_giao_dien",
+}
+
+REQUIRED_DOCS = (
+    "docs/README.md",
+    "docs/LO_TRINH.md",
+    "docs/00_kien_truc_tong_the/tong_quan_he_thong.md",
+    "docs/00_kien_truc_tong_the/so_do/industrial_cabinet_architecture.drawio",
+    "docs/00_kien_truc_tong_the/so_do/plc_layer_architecture.drawio",
+    "docs/01_tang_1_phan_cung/giao_tiep_plc.md",
+    "docs/01_tang_1_phan_cung/camera_cam_bien_rfid.md",
+    "docs/02_tang_2_logic_va_thi_giac/quy_trinh_muon_tra_va_loi.md",
+    "docs/02_tang_2_logic_va_thi_giac/quy_trinh_setup_va_thi_giac.md",
+    "docs/03_tang_3_du_lieu_bao_mat/csdl_va_phan_quyen.md",
+    "docs/03_tang_3_du_lieu_bao_mat/bang_ma_loi.md",
+    "docs/04_tang_4_giao_dien/giao_dien_hmi_va_247.md",
+    "docs/quyet_dinh_kien_truc/0001_quyet_dinh_kien_truc.md",
+    "src/tang_1_phan_cung/README.md",
+    "src/tang_2_logic_va_thi_giac/README.md",
+    "src/tang_2_logic_va_thi_giac/thi_giac_do_vat/README.md",
+    "src/tang_2_logic_va_thi_giac/thi_giac_khuon_mat/README.md",
+    "src/tang_3_du_lieu_bao_mat/README.md",
+    "src/tang_4_giao_dien/README.md",
+)
+
+
+def _prod_files(folder: Path) -> list[Path]:
+    return [
+        p for p in folder.rglob("*.py")
+        if "tests" not in p.parts and "scripts" not in p.parts and p.name != "kiem_toan_ma_nguon.py"
+    ]
+
+
+def _imports_in_file(path: Path) -> list[str]:
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    found: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            found.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            prefix = "." * node.level
+            module = node.module or ""
+            found.append(f"{prefix}{module}")
+    return found
+
+
+def _check_forbidden(files: list[Path], forbidden_prefixes: tuple[str, ...]) -> list[str]:
+    violations: list[str] = []
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
+        for mod in _imports_in_file(path):
+            if any(mod == bad or mod.startswith(f"{bad}.") for bad in forbidden_prefixes):
+                violations.append(f"{rel} imports {mod}")
+    return violations
+
+
+def test_src_only_contains_four_vietnamese_layers_and_shared() -> None:
+    actual = {p.name for p in SRC.iterdir() if p.is_dir() and p.name != "__pycache__"}
+    assert actual == EXPECTED_TOP_PACKAGES, f"Unexpected src/ folders: {sorted(actual)}"
+    for obsolete_root in ("config", "scripts", "tests"):
+        assert not (ROOT / obsolete_root).exists(), f"Root folder should be colocated, found: {obsolete_root}"
+
+
+def test_four_layer_acyclic_and_vision_separation_rules() -> None:
+    shared_files = _prod_files(SRC / "dung_chung")
+    t1_files = _prod_files(SRC / "tang_1_phan_cung")
+    obj_vision = _prod_files(SRC / "tang_2_logic_va_thi_giac" / "thi_giac_do_vat")
+    face_vision = _prod_files(SRC / "tang_2_logic_va_thi_giac" / "thi_giac_khuon_mat")
+    reconcil = [SRC / "tang_2_logic_va_thi_giac" / "reconciliation.py"]
+    service = [SRC / "tang_2_logic_va_thi_giac" / "service.py"]
+    t3_files = _prod_files(SRC / "tang_3_du_lieu_bao_mat")
+
+    violations: list[str] = []
+    violations.extend(_check_forbidden(shared_files, (
+        "src.tang_1_phan_cung", "src.tang_2_logic_va_thi_giac",
+        "src.tang_3_du_lieu_bao_mat", "src.tang_4_giao_dien",
+        "fastapi", "starlette",
+    )))
+    violations.extend(_check_forbidden(t1_files, (
+        "src.tang_2_logic_va_thi_giac", "src.tang_3_du_lieu_bao_mat",
+        "src.tang_4_giao_dien", "fastapi", "starlette",
+    )))
+    violations.extend(_check_forbidden(obj_vision + reconcil, (
+        "src.tang_1_phan_cung", "src.tang_3_du_lieu_bao_mat",
+        "src.tang_4_giao_dien", "src.tang_2_logic_va_thi_giac.thi_giac_khuon_mat",
+        "fastapi", "starlette",
+    )))
+    violations.extend(_check_forbidden(face_vision, (
+        "src.tang_1_phan_cung", "src.tang_3_du_lieu_bao_mat",
+        "src.tang_4_giao_dien", "src.tang_2_logic_va_thi_giac.thi_giac_do_vat",
+        "fastapi", "starlette",
+    )))
+    violations.extend(_check_forbidden(service, (
+        "src.tang_4_giao_dien", "fastapi", "starlette",
+    )))
+    violations.extend(_check_forbidden(t3_files, (
+        "src.tang_1_phan_cung", "src.tang_4_giao_dien",
+        "fastapi", "starlette",
+    )))
+    assert not violations, "Vi pham ranh gioi kien truc:\n" + "\n".join(violations)
+
+
+def test_docs_tree_layer_readmes_and_drawio_files_are_valid() -> None:
+    missing = [rel for rel in REQUIRED_DOCS if not (ROOT / rel).is_file()]
+    assert not missing, "Thieu file tai lieu bat buoc:\n" + "\n".join(missing)
+
+    for rel in (
+        "docs/00_kien_truc_tong_the/so_do/industrial_cabinet_architecture.drawio",
+        "docs/00_kien_truc_tong_the/so_do/plc_layer_architecture.drawio",
+    ):
+        root_el = ET.fromstring((ROOT / rel).read_text(encoding="utf-8"))
+        diagrams = root_el.findall("diagram")
+        assert len(diagrams) == 2, f"Expected 2 pages in {rel}, got {len(diagrams)}"

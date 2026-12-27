@@ -1,0 +1,48 @@
+{
+  "che_do": "SIM",
+  "giao_thuc": "MODBUS_TCP",
+  "host": "10.10.0.20",
+  "port": 502,
+  "timeout_giay": 0.5,
+  "watchdog_pi_ms": 200,
+  "watchdog_timeout_ms": 600,
+  "chu_ky_doc_gop_ms": 50,
+  "ban_do_thanh_ghi_0_indexed": {
+    "plc_ghi_pi_doc": {
+      "discrete_inputs": {
+        "THRU_BEAM_Z_CLEAR": 0,
+        "E_STOP_OK": 1,
+        "LIGHT_CURTAIN_OK": 2,
+        "DOOR_CLOSED_SW": 3,
+        "DOOR_OPEN_SW": 4,
+        "TRAY_IN_POSITION": 5,
+        "MOTOR_BUSY": 6,
+        "PLC_READY": 7
+      },
+      "input_registers": {
+        "CURRENT_TRAY_NO": 0,
+        "PLC_STATE_CODE": 1,
+        "PLC_FAULT_CODE": 2,
+        "ACK_CMD_SEQ": 3,
+        "ACK_RESULT_CODE": 4,
+        "PLC_HEARTBEAT": 5
+      }
+    },
+    "pi_ghi_plc_doc": {
+      "coils": {
+        "VISION_INSPECTION_DONE": 1,
+        "VISION_ALLOW_DOOR_CLOSE": 2,
+        "VISION_ALLOW_ROTATION": 3,
+        "LED_INSPECTION_ON": 4
+      },
+      "holding_registers": {
+        "TARGET_TRAY_NO": 0,
+        "VISION_ERROR_CODE": 1,
+        "INSPECTION_NONCE": 2,
+        "PI_HEARTBEAT": 3,
+        "CMD_OPCODE": 4,
+        "CMD_SEQ": 5
+      }
+    }
+  }
+}
