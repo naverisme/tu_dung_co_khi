@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from .simulator import HeadlessPiSimulatorV2, get_host_telemetry
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 router = APIRouter(prefix="/api/v2/sim", tags=["v2-rpi4-simulator"])
 _SIM_LOCK = threading.Lock()
 _SIM_CACHE: dict[str, HeadlessPiSimulatorV2] = {}

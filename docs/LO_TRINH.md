@@ -52,4 +52,4 @@ Theo dõi trạng thái thực tế của từng đầu việc từ **lõi đã 
 - [ ] Xây dựng 3 màn hình tách biệt: `Operator` (Local-Only), `Supervisor` (Hàng đợi sai lệch + giải tỏa), `Engineer/Admin` (Setup Wizard + Live I/O PLC Diagnostics).
 - [ ] Cấu hình Raspberry Pi 4 chạy 24/7: `OverlayFS` Read-Only RootFS, Hardware Watchdog (`/dev/watchdog`), `RTC DS3231` + `chrony`, `USBGuard`, `nftables`, `systemd` services.
 - [ ] Xây dựng tác vụ nền `Housekeeping` (`WAL checkpoint`, online `sqlite3.backup()`, kiểm tra nhiệt độ/đĩa), nút xuất hộp đen lỗi `.zip`, và cập nhật ký số `Ed25519` A/B tự hoàn nguyên.
-- [x] Đã bọc `pytest.importorskip` cho test bundle Desktop trong `src/tang_4_giao_dien/tests/test_giao_dien_va_mo_phong.py` để bộ test gói Pi 4 chạy sạch 100% pass.
+- [x] Đã bọc `pytest.importorskip` cho test bundle Desktop trong `src/tang_4_giao_dien/bang_kiem_chung_va_mo_phong/tests/test_giao_dien_va_mo_phong.py` để bộ test gói Pi 4 chạy sạch 100% pass.

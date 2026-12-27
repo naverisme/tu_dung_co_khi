@@ -21,7 +21,7 @@ from src.tang_3_du_lieu_bao_mat.profile_store import (
 from src.tang_2_logic_va_thi_giac.service import QuantityControlServiceV2
 from src.dung_chung.types import FiducialSpec, LoadCellReading, PocketSpec, TransactionRequestV2
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
 router = APIRouter(prefix="/api/v2/quantity", tags=["quantity-control-v2"])
 
