@@ -23,9 +23,11 @@ src/                                    docs/
 │   ├── bao_mat/, bang_chung/
 │   └── tests/
 └── tang_4_giao_dien/       <── 1-1 ──> ├── 04_tang_4_giao_dien/      (HMI 3 vai trò, 24/7 Ops)
-    ├── app.py, api.py, sim_api.py, simulator.py, static/
-    ├── scripts/            (chạy server giả lập, đóng gói Pi 4)
-    └── tests/                          └── quyet_dinh_kien_truc/     (ADR-001 → ADR-005)
+    ├── kiosk_cong_nhan/              (màn hình mượn/trả tại tủ)
+    ├── giam_sat_quan_doc/            (sai lệch, giải tỏa, báo cáo)
+    ├── ky_su_setup_va_bao_tri/       (Setup Wizard, Live I/O, bảo trì)
+    └── bang_kiem_chung_va_mo_phong/  (đang chạy: API, UI offline, SIM Pi 4)
+                                        └── quyet_dinh_kien_truc/     (ADR-001 → ADR-005)
 ```
 
 ---
@@ -36,7 +38,7 @@ src/                                    docs/
 | :--- | :--- | :--- |
 | **Thuật toán kiểm đếm đồ vật** | [`src/tang_2_logic_va_thi_giac/thi_giac_do_vat/`](src/tang_2_logic_va_thi_giac/thi_giac_do_vat/README.md) | [quy_trinh_setup_va_thi_giac.md](docs/02_tang_2_logic_va_thi_giac/quy_trinh_setup_va_thi_giac.md) |
 | **Thị giác khuôn mặt (tùy chọn)** | [`src/tang_2_logic_va_thi_giac/thi_giac_khuon_mat/`](src/tang_2_logic_va_thi_giac/thi_giac_khuon_mat/README.md) | [camera_cam_bien_rfid.md](docs/01_tang_1_phan_cung/camera_cam_bien_rfid.md) |
-| **Giao tiếp PLC (Bảo mật • Logic • Lựa chọn)** | [`src/tang_1_phan_cung/plc/`](src/tang_1_phan_cung/plc/) | [giao_tiep_plc.md](docs/01_tang_1_phan_cung/giao_tiep_plc.md) |
+| **Giao tiếp PLC (Bảo mật • Logic • Lựa chọn)** | [`src/tang_1_phan_cung/plc/`](src/tang_1_phan_cung/plc/README.md) | [giao_tiep_plc.md](docs/01_tang_1_phan_cung/giao_tiep_plc.md) |
 | **Camera, đèn LED, RFID/PIN, cảm biến** | [`src/tang_1_phan_cung/`](src/tang_1_phan_cung/README.md) | [camera_cam_bien_rfid.md](docs/01_tang_1_phan_cung/camera_cam_bien_rfid.md) |
 | **Quy trình Mượn/Trả & Xử lý mọi lỗi** | [`src/tang_2_logic_va_thi_giac/`](src/tang_2_logic_va_thi_giac/README.md) | [quy_trinh_muon_tra_va_loi.md](docs/02_tang_2_logic_va_thi_giac/quy_trinh_muon_tra_va_loi.md) |
 | **CSDL SQLite WAL, RBAC & Mã lỗi E1xx–E5xx** | [`src/tang_3_du_lieu_bao_mat/`](src/tang_3_du_lieu_bao_mat/README.md) | [csdl_va_phan_quyen.md](docs/03_tang_3_du_lieu_bao_mat/csdl_va_phan_quyen.md) · [bang_ma_loi.md](docs/03_tang_3_du_lieu_bao_mat/bang_ma_loi.md) |

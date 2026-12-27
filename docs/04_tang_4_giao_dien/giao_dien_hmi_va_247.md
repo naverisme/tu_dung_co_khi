@@ -13,11 +13,12 @@
 
 ---
 
-## 2. Đặc tả 3 Màn hình Tách biệt theo Vai trò
+## 2. Đặc tả 3 Màn hình Tách biệt theo Vai trò (Khớp thư mục `src/tang_4_giao_dien/`)
 
-1. **Operator HMI (Tại tủ, toàn màn hình):** Nút cảm ứng lớn (`≥ 56–64 px`), bàn phím số ảo, 4 màn hình tuyến tính (`Quẹt thẻ` → `Chọn đồ` → `Mở/đóng cửa + đếm ngược` → `Xanh PASS / Đỏ hốc lỗi`). Tự đăng xuất sau `30–45s`.
-2. **Supervisor HMI:** Hộp thư sai lệch kèm ảnh so sánh `Before / After / Overlay`, danh sách người giữ đồ quá hạn, form giải tỏa có lý do bắt buộc + Re-Auth, xuất CSV/PDF.
-3. **Engineer / Maintenance HMI:** Setup Wizard (`DRAFT → DRY-RUN → PUBLISH / ROLLBACK`), **màn hình chẩn đoán I/O trực tiếp** (`DI0..DI7`, test đèn LED, live camera + tọa độ 4 AprilTag), quản trị user, sao lưu & sức khỏe Pi 4.
+1. **Operator HMI ([`kiosk_cong_nhan/`](../../src/tang_4_giao_dien/kiosk_cong_nhan/README.md)):** Nút cảm ứng lớn (`≥ 56–64 px`), bàn phím số ảo, 4 màn hình tuyến tính (`Quẹt thẻ` → `Chọn đồ` → `Mở/đóng cửa + đếm ngược` → `Xanh PASS / Đỏ hốc lỗi`). Tự đăng xuất sau `30–45s`.
+2. **Supervisor HMI ([`giam_sat_quan_doc/`](../../src/tang_4_giao_dien/giam_sat_quan_doc/README.md)):** Hộp thư sai lệch kèm ảnh so sánh `Before / After / Overlay`, danh sách người giữ đồ quá hạn, form giải tỏa có lý do bắt buộc + Re-Auth, xuất CSV/PDF.
+3. **Engineer / Maintenance HMI ([`ky_su_setup_va_bao_tri/`](../../src/tang_4_giao_dien/ky_su_setup_va_bao_tri/README.md)):** Setup Wizard (`DRAFT → DRY-RUN → PUBLISH / ROLLBACK`), **màn hình chẩn đoán I/O trực tiếp** (`DI0..DI7`, test đèn LED, live camera + tọa độ 4 AprilTag), quản trị user, sao lưu & sức khỏe Pi 4.
+4. **Bảng kiểm chứng & mô phỏng ([`bang_kiem_chung_va_mo_phong/`](../../src/tang_4_giao_dien/bang_kiem_chung_va_mo_phong/README.md)):** Đang hoạt động — gồm API, giao diện offline, 11 kịch bản giả lập Pi 4 và script đóng gói `export_rpi4_bundle.py`.
 
 ---
 

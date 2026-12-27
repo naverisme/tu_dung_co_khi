@@ -11,9 +11,9 @@ import pytest
 
 from src.dung_chung.types import PocketSpec, PocketState, StorageMode
 from src.tang_2_logic_va_thi_giac.thi_giac_do_vat.pocket_evaluator import build_tray_profile_v2
-from src.tang_4_giao_dien.api import router as v2_router
 from src.tang_4_giao_dien.app import create_v2_app
-from src.tang_4_giao_dien.simulator import HeadlessPiSimulatorV2
+from src.tang_4_giao_dien.bang_kiem_chung_va_mo_phong.api import router as v2_router
+from src.tang_4_giao_dien.bang_kiem_chung_va_mo_phong.simulator import HeadlessPiSimulatorV2
 
 
 def _rect_poly(x0: int, y0: int, x1: int, y1: int) -> tuple[tuple[int, int], ...]:
@@ -247,7 +247,7 @@ def test_v2_quantity_ui_route_serves_offline_dashboard():
 
 
 def test_export_rpi4_bundle_is_lean_and_excludes_scratch_and_data(tmp_path):
-    exporter = pytest.importorskip("src.tang_4_giao_dien.scripts.export_rpi4_bundle")
+    exporter = pytest.importorskip("src.tang_4_giao_dien.bang_kiem_chung_va_mo_phong.scripts.export_rpi4_bundle")
     export_bundle = exporter.export_bundle
 
     lean_out = tmp_path / "rpi4_v2_lean.tar.gz"
@@ -256,9 +256,9 @@ def test_export_rpi4_bundle_is_lean_and_excludes_scratch_and_data(tmp_path):
     assert lean_summary["size_bytes"] < 500 * 1024
     with tarfile.open(lean_out, "r:gz") as tar:
         names = tar.getnames()
-    assert "src/tang_4_giao_dien/simulator.py" in names
+    assert "src/tang_4_giao_dien/bang_kiem_chung_va_mo_phong/simulator.py" in names
     assert "src/tang_4_giao_dien/app.py" in names
-    assert "src/tang_4_giao_dien/scripts/run_sim_server.py" in names
+    assert "src/tang_4_giao_dien/bang_kiem_chung_va_mo_phong/scripts/run_sim_server.py" in names
     assert "start_sim_server_rpi4.sh" in names
     assert "run_on_rpi4.sh" in names
     assert not any(n.startswith(("scratch_crops/", "data/")) for n in names)

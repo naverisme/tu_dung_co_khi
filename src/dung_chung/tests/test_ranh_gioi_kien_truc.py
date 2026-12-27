@@ -30,11 +30,16 @@ REQUIRED_DOCS = (
     "docs/04_tang_4_giao_dien/giao_dien_hmi_va_247.md",
     "docs/quyet_dinh_kien_truc/0001_quyet_dinh_kien_truc.md",
     "src/tang_1_phan_cung/README.md",
+    "src/tang_1_phan_cung/plc/README.md",
     "src/tang_2_logic_va_thi_giac/README.md",
     "src/tang_2_logic_va_thi_giac/thi_giac_do_vat/README.md",
     "src/tang_2_logic_va_thi_giac/thi_giac_khuon_mat/README.md",
     "src/tang_3_du_lieu_bao_mat/README.md",
     "src/tang_4_giao_dien/README.md",
+    "src/tang_4_giao_dien/kiosk_cong_nhan/README.md",
+    "src/tang_4_giao_dien/giam_sat_quan_doc/README.md",
+    "src/tang_4_giao_dien/ky_su_setup_va_bao_tri/README.md",
+    "src/tang_4_giao_dien/bang_kiem_chung_va_mo_phong/README.md",
 )
 
 
@@ -73,6 +78,17 @@ def test_src_only_contains_four_vietnamese_layers_and_shared() -> None:
     assert actual == EXPECTED_TOP_PACKAGES, f"Unexpected src/ folders: {sorted(actual)}"
     for obsolete_root in ("config", "scripts", "tests"):
         assert not (ROOT / obsolete_root).exists(), f"Root folder should be colocated, found: {obsolete_root}"
+    expected_ui_dirs = {
+        "kiosk_cong_nhan",
+        "giam_sat_quan_doc",
+        "ky_su_setup_va_bao_tri",
+        "bang_kiem_chung_va_mo_phong",
+    }
+    actual_ui_dirs = {
+        p.name for p in (SRC / "tang_4_giao_dien").iterdir()
+        if p.is_dir() and p.name != "__pycache__"
+    }
+    assert actual_ui_dirs == expected_ui_dirs, f"Unexpected UI subfolders: {sorted(actual_ui_dirs)}"
 
 
 def test_four_layer_acyclic_and_vision_separation_rules() -> None:

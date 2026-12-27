@@ -5,10 +5,10 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.responses import FileResponse, HTMLResponse
 
-from .api import router as v2_quantity_router
-from .sim_api import router as v2_sim_router
+from .bang_kiem_chung_va_mo_phong.api import router as v2_quantity_router
+from .bang_kiem_chung_va_mo_phong.sim_api import router as v2_sim_router
 
-STATIC_DASHBOARD = Path(__file__).resolve().parent / "static" / "v2_quantity.html"
+STATIC_DASHBOARD = Path(__file__).resolve().parent / "bang_kiem_chung_va_mo_phong" / "static" / "v2_quantity.html"
 
 
 def create_v2_app() -> FastAPI:

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import tarfile
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 
 REAL_TEST1_MAP = (
     ("empty_rectified.png", "empty_rectified.png"),
@@ -29,7 +29,7 @@ python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements-rpi4.txt
 python3 -m pytest -q
 python3 src/tang_2_logic_va_thi_giac/thi_giac_do_vat/scripts/benchmark_rpi4.py | tee rpi4_benchmark_result.json
-python3 -c "import json, tempfile; from pathlib import Path; from src.tang_4_giao_dien.simulator import HeadlessPiSimulatorV2; d = tempfile.mkdtemp(); r = HeadlessPiSimulatorV2(Path(d) / 'sim.sqlite3').run_all_scenarios(False); Path('rpi4_sim_suite_result.json').write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding='utf-8'); print('Suite:', r['passed_expectations'], '/', r['total'], 'p50=', r['p50_total_ms'], 'ms', 'p95=', r['p95_total_ms'], 'ms')"
+python3 -c "import json, tempfile; from pathlib import Path; from src.tang_4_giao_dien.bang_kiem_chung_va_mo_phong.simulator import HeadlessPiSimulatorV2; d = tempfile.mkdtemp(); r = HeadlessPiSimulatorV2(Path(d) / 'sim.sqlite3').run_all_scenarios(False); Path('rpi4_sim_suite_result.json').write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding='utf-8'); print('Suite:', r['passed_expectations'], '/', r['total'], 'p50=', r['p50_total_ms'], 'ms', 'p95=', r['p95_total_ms'], 'ms')"
 echo "Done. Send rpi4_benchmark_result.json and rpi4_sim_suite_result.json back for ARM64 analysis."
 """
 
@@ -41,7 +41,7 @@ if [ ! -d ".venv" ]; then
   exit 1
 fi
 source .venv/bin/activate
-exec python3 src/tang_4_giao_dien/scripts/run_sim_server.py --host 0.0.0.0 --port "${1:-8000}"
+exec python3 src/tang_4_giao_dien/bang_kiem_chung_va_mo_phong/scripts/run_sim_server.py --host 0.0.0.0 --port "${1:-8000}"
 """
 
 
@@ -57,12 +57,12 @@ def _add_script(tar: tarfile.TarFile, name: str, content: str) -> str:
 def export_bundle(output_path: Path, root: Path = ROOT, include_real_samples: bool = True) -> dict:
     included_scripts = {
         "src/tang_2_logic_va_thi_giac/thi_giac_do_vat/scripts/benchmark_rpi4.py",
-        "src/tang_4_giao_dien/scripts/run_sim_server.py",
+        "src/tang_4_giao_dien/bang_kiem_chung_va_mo_phong/scripts/run_sim_server.py",
     }
     code_files: list[Path] = [
         root / "requirements-rpi4.txt",
         root / "pyproject.toml",
-        root / "src" / "tang_4_giao_dien" / "static" / "v2_quantity.html",
+        root / "src" / "tang_4_giao_dien" / "bang_kiem_chung_va_mo_phong" / "static" / "v2_quantity.html",
     ]
     for path in sorted((root / "src").rglob("*.py")):
         rel = path.relative_to(root).as_posix()
