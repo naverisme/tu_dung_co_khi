@@ -10,10 +10,10 @@
 - **Đèn tháp / Còi:** trạng thái `GREEN` (`READY/PASS`), `YELLOW` (`SELF_FIX/MAINTENANCE`), `RED_BUZZ` (`HAZARD/ESTOP/LOCKED`).
 
 ## 3. Logic Cốt lõi
-1. **Lọc rung cơ khí (Median Filter):** thu mẫu cân sau khi khay dừng ổn định để triệt rung khung tủ xoay.
-2. **Hiệu chỉnh Zero/Tare & phát hiện trôi điểm không:** lưu độ lệch chuẩn `noise_sigma_g`; nếu trôi quá ngưỡng thì yêu cầu Setup lại.
-3. **Giám sát nhiệt độ Pi 4:** cảnh báo sớm khi `SoC > 75°C` trước khi CPU bị giảm xung (thermal throttling).
-4. **Phản ứng mất điện lưới (`UPS_POWER_FAIL`):** phát sự kiện ưu tiên cao để FSM ngừng mở cửa mới và thực hiện `WAL checkpoint` trước khi tắt nguồn sạch.
+1. **Lọc rung cơ khí (Median Filter `N=11` mẫu):** thu sau khi khay dừng `≥ 300 ms`; chỉ chốt số lượng khi độ lệch chuẩn cửa sổ `noise_sigma_g <= 0.15 × unit_weight_g` và vùng chết `±0.25 × unit_weight_g`.
+2. **Hiệu chỉnh Zero/Tare & phát hiện trôi điểm không:** cảnh báo yêu cầu hiệu chuẩn lại khi độ trôi nền vượt `±0.5 × unit_weight_g`.
+3. **Giám sát nhiệt độ Pi 4 (poll `10s/lần`):** cảnh báo vàng tại `SoC > 75°C`, cảnh báo đỏ tại `SoC > 82°C` (nguy cơ thermal throttling làm chậm Vision).
+4. **Phản ứng mất điện lưới (`UPS_POWER_FAIL`, debounce `500 ms`):** phát sự kiện ưu tiên cao để FSM ngừng mở cửa mới và thực hiện `PRAGMA wal_checkpoint(TRUNCATE)` trước khi tắt nguồn sạch.
 
 ## 4. Quy trình Hoạt động
 ```mermaid

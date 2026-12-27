@@ -11,10 +11,27 @@
   - `INCIDENT_180D` — giao dịch có sai lệch/lỗi, giữ tối thiểu 180 ngày.
   - `LEGAL_HOLD` — khóa vĩnh viễn cho sự cố đang điều tra.
 
-## 3. Logic Cốt lõi
-1. **Ghi nguyên tử + Checksum:** ghi file tạm `.tmp` → `fsync` → đổi tên nguyên tử → lưu SHA-256 vào DB.
-2. **Xác minh trước khi hiển thị:** khi Quản đốc mở ảnh kiểm tra, kiểm tra lại SHA-256 file trên đĩa trước khi trả về.
-3. **Bảo vệ ảnh sai lệch chưa giải tỏa:** tác vụ dọn đĩa **cấm tuyệt đối** xóa ảnh thuộc `INCIDENT_180D` / `LEGAL_HOLD` hoặc gắn với phiếu `discrepancies.status == 'OPEN'`.
+## 3. Logic Cốt lõi, Ngân sách Dung lượng 24/7 & Truy vấn Dọn đĩa
+1. **Ghi nguyên tử + Checksum:** ghi ra `<id>.tmp` → `f.flush()` + `os.fsync()` → `os.replace()` sang `.jpg` → lưu SHA-256 vào `evidence_files`.
+2. **Ngân sách đĩa ước tính trên thẻ nhớ Pi 4 (`800×400` JPEG chất lượng 85):** `~40 KB/ảnh × 3 ảnh (BEFORE/AFTER/OVERLAY) ≈ 120 KB/giao dịch`. Với `200 giao dịch/ngày` → `24 MB/ngày ≈ 720 MB / 30 ngày` (hoàn toàn vừa vặn trên thẻ 32–64 GB).
+3. **Xác minh trước khi hiển thị:** khi Quản đốc mở ảnh kiểm tra, kiểm tra lại SHA-256 trên đĩa trước khi trả về.
+4. **Truy vấn chọn ảnh được phép dọn khi đĩa `> 80%` (khóa cứng ảnh sự cố):**
+```sql
+SELECT e.evidence_id, e.rel_path
+FROM evidence_files e
+WHERE e.retention_class = 'PASS_30D'
+  AND e.purged_at_utc IS NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM transactions t
+      JOIN discrepancies d ON d.tx_id = t.tx_id
+      WHERE d.status = 'OPEN'
+        AND (t.before_evidence_id = e.evidence_id
+             OR t.after_evidence_id = e.evidence_id
+             OR t.overlay_evidence_id = e.evidence_id)
+  )
+ORDER BY e.created_at_utc ASC
+LIMIT 100;
+```
 
 ## 4. Quy trình Hoạt động
 ```mermaid

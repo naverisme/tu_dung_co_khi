@@ -30,11 +30,20 @@ erDiagram
 | `discrepancies` | `status IN ('OPEN','RESOLVED')`, `severity IN ('BLOCK_ROTATION','ALERT_ONLY')` | `ledger.py` / W3 |
 | `audit_logs` | Chuỗi băm `prev_hash → row_hash` + **Append-Only Trigger** | `bao_mat/` |
 
-## 3. Logic Cốt lõi
+## 3. Logic Cốt lõi & Bản đồ Chuyển đổi (`ledger.py` hiện tại → `schema_chuan.sql` 24/7)
 1. **Chống hỏng DB khi rút điện ngang trên thẻ nhớ Pi 4:** bắt buộc `PRAGMA synchronous = FULL` và `PRAGMA journal_mode = WAL`.
 2. **Bảo toàn khóa ngoại tuyệt đối:** bắt buộc `PRAGMA foreign_keys = ON` trên mọi kết nối (SQLite mặc định tắt).
 3. **Chống đua lệnh ở mức CSDL:** `lock_id CHECK (lock_id = 1)` đảm bảo không bao giờ tồn tại 2 phiên mở cửa song song.
 4. **Chống tẩy xóa lịch sử kể cả với quyền Admin:** Trigger `RAISE(ABORT)` trên `transactions` và `audit_logs`.
+5. **Trình tự ghi nguyên tử kết thúc phiên (`BEGIN IMMEDIATE`):** (a) `INSERT transactions`, (b) `UPDATE pockets`, (c) nếu lỗi thì `INSERT discrepancies`, (d) `INSERT audit_logs` chuỗi băm, (e) `DELETE active_sessions WHERE lock_id = 1` → `COMMIT`.
+
+| Bảng hiện tại (`ledger.py`) | Bảng chuẩn 24/7 (`schema_chuan.sql`) | Ghi chú chuyển đổi (Giai đoạn 2) |
+| :--- | :--- | :--- |
+| `v2_trays` | `trays` + `tray_profile_versions` | Bổ sung `status` (`ACTIVE`/`LOCKED_DISCREPANCY`/`MAINTENANCE`) và phiên bản `vN` |
+| `v2_pocket_states` (`IN_SLOT`/`BORROWED`) | `pockets` (`OCCUPIED`/`VACANT`/`UNKNOWN`/`HAZARD`) | Ánh xạ `IN_SLOT → OCCUPIED`, `BORROWED → VACANT`, thêm `holder_user_id FK` |
+| `v2_transactions` | `transactions` + `evidence_files` | Tách `before_sha256`/`after_sha256` sang bảng `evidence_files`, thêm Trigger Append-Only |
+| `v2_discrepancies` + `v2_resolutions` | `discrepancies` | Hợp nhất thêm `culprit_user_id`, `escalated_override`, `severity` |
+| *(chưa có)* | `users`, `auth_sessions`, `active_sessions`, `audit_logs` | Thêm xác thực RBAC, khóa phiên đơn & chuỗi băm kiểm toán |
 
 ## 4. Quy trình Vận hành & Sao lưu 24/7
 ```mermaid

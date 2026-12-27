@@ -12,12 +12,12 @@
   - `SYSTEM`: user Linux riêng (non-root), không có UI.
 - **Chuỗi băm `audit_logs`:** `row_hash = SHA256(prev_hash || event_at_utc || actor_user_id || action || target_id || after_json)`.
 
-## 3. Logic Cốt lõi
-1. **Hash mật khẩu/PIN chuẩn mạnh:** dùng `Argon2id` (tuyệt đối không lưu plaintext hay MD5/SHA1).
+## 3. Logic Cốt lõi & Tham số Tối ưu cho Raspberry Pi 4
+1. **Tham số `Argon2id` chuẩn Pi 4 (ARM64):** `memory_cost = 16384 KiB` (16 MB), `time_cost = 2`, `parallelism = 2` → độ trễ `~90–140 ms`/lần xác thực (an toàn bộ nhớ và không treo CPU như mặc định 64 MB trên máy bàn). Tuyệt đối không lưu plaintext hay MD5/SHA1.
 2. **Chống đoán mật khẩu:** sai `5` lần liên tiếp → khóa tạm `5 phút` (`locked_until_utc`).
-3. **Re-Auth dùng 1 lần (`60s`):** bắt buộc cho `resolve discrepancy`, `emergency unlock`, `publish/rollback profile`, `restore DB`, `change role`.
+3. **Re-Auth dùng 1 lần (`60s`):** bắt buộc cho `resolve discrepancy`, `emergency unlock`, `publish/rollback profile`, `restore DB`, `change role`. Token bị hủy ngay sau 1 lần dùng.
 4. **Luật `No Self-Approval`:** nếu `current_user == culprit_user_id` → từ chối `E304 (403 FORBIDDEN)`.
-5. **Kiểm toán chuỗi băm (`verify-chain`):** quét tuần tự `audit_logs` để chứng minh file `.db` chưa bị sửa lén offline.
+5. **Thuật toán kiểm toán chuỗi băm (`verify_chain()`):** khởi tạo `prev = "GENESIS"`, lặp theo `seq ASC`: tính lại `SHA256(f"{prev}|{event_at_utc}|{actor_user_id or ''}|{action}|{target_id}|{after_json or ''}")`; chỉ cần lệch 1 ký tự ở bất kỳ dòng nào (`prev_hash != prev` hoặc `hash != row_hash`) → báo `E502` ngay lập tức.
 
 ## 4. Quy trình Hoạt động
 ```mermaid

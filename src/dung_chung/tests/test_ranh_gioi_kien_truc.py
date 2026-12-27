@@ -2,6 +2,7 @@
 
 import ast
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -169,3 +170,31 @@ def test_every_src_module_folder_has_complete_vietnamese_spec() -> None:
     assert checked >= 19, f"Expected >= 19 module folders, got {checked}"
     assert not missing_readme, "Folders missing README.md:\n" + "\n".join(missing_readme)
     assert not incomplete_spec, "Incomplete module specs:\n" + "\n".join(incomplete_spec)
+
+
+def test_no_broken_relative_markdown_links() -> None:
+    link_pat = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+    candidates = [ROOT / "README.md"] + sorted((ROOT / "docs").rglob("*.md")) + sorted(SRC.rglob("*.md"))
+    broken: list[str] = []
+    for md in candidates:
+        txt = md.read_text(encoding="utf-8")
+        for m in link_pat.finditer(txt):
+            target = m.group(1).split("#")[0].strip()
+            if not target or target.startswith(("http://", "https://", "mailto:")):
+                continue
+            if not (md.parent / target).resolve().exists():
+                broken.append(f"{md.relative_to(ROOT).as_posix()} -> {target}")
+    assert not broken, "Broken relative markdown links:\n" + "\n".join(broken)
+
+
+def test_no_stale_legacy_references_in_docs() -> None:
+    stale_pat = re.compile(
+        r"vision_v2|layer[1-4]_|docs/software|ROADMAP\.md|test_vision_v2|test_quantity_control|test_architecture_boundaries"
+    )
+    candidates = [ROOT / "README.md"] + sorted((ROOT / "docs").rglob("*.md")) + sorted(SRC.rglob("*.md"))
+    hits: list[str] = []
+    for md in candidates:
+        for idx, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+            if stale_pat.search(line):
+                hits.append(f"{md.relative_to(ROOT).as_posix()}:{idx}: {line.strip()[:100]}")
+    assert not hits, "Stale legacy references found in docs:\n" + "\n".join(hits)

@@ -72,7 +72,21 @@ stateDiagram-v2
 
 ---
 
-## 4. Ma trận Xử lý Mọi Lỗi Bên trong Quy trình
+## 4. Thứ tự Phủ quyết Đối soát 6 Bước (khớp tuyệt đối `reconciliation.py`)
+
+Khi `VISION_RECONCILE` chạy `reconcile_slot_transaction(...)`, quyết định tuân theo đúng thứ bậc sau (dừng ngay tại bước đầu tiên vi phạm):
+1. **`MECHANICAL_HAZARD`** (`carousel_rotation_allowed = False`, `ledger_committed = False`).
+2. **`FOD_DETECTED`** (`carousel_rotation_allowed = False`, `ledger_committed = False`).
+3. **`REVIEW_REQUIRED`** — `quality_ok == False` hoặc có hốc vùng trễ / `AUTO_DETECT` chưa xác thực (`carousel_rotation_allowed = False`).
+4. **`PRE_OPEN_DISCREPANCY`** — sổ cái không khớp ảnh `BEFORE` (`ledger_committed = False`, không đổ oan người mới).
+5. **`UNDECLARED_SWAP_DETECTED` / `QUANTITY_MISMATCH`** — hốc tĩnh `≠ VACANT` đổi hình thái hoặc khác ý định `DECLARED`.
+6. **`MATERIAL_SPOOF_SUSPECTED`** — Tầng 2 phủ quyết vật giả (không bao giờ đè lên bước 1–3). Nếu vượt qua cả 6 bước → **`PASS`** (`ledger_committed = True`, `carousel_rotation_allowed = True`).
+
+Xem ma trận chuyển trạng thái đầy đủ 11 trạng thái của `W1` và tiêu chí cổng `W2/W3` tại [`src/tang_2_logic_va_thi_giac/quy_trinh/README.md`](../../src/tang_2_logic_va_thi_giac/quy_trinh/README.md).
+
+---
+
+## 5. Ma trận Xử lý Mọi Lỗi Bên trong Quy trình
 
 | Tình huống lỗi | Mã lỗi | Ai/Cơ chế xử lý | Có khóa xoay PLC? | Có cho tự sửa? | Lưu ảnh bằng chứng |
 | :--- | :---: | :--- | :---: | :---: | :---: |

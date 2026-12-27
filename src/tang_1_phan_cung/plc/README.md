@@ -17,6 +17,14 @@
 4. **Cổng AND an toàn cứng bên trong PLC:** `MOTOR_RUN = E_STOP_OK AND LIGHT_CURTAIN_OK AND DOOR_CLOSED_SW AND THRU_BEAM_Z_CLEAR AND PI_WATCHDOG_OK AND VISION_ALLOW_ROTATION`.
 5. **Mở rộng `PlcWorker`:** 1 luồng sở hữu socket duy nhất, đọc gộp `50 ms`, reconnect giãn dần (`0.5s → 5s`), chỉ ghi log khi chuyển trạng thái.
 
+### Trạng thái thực tế: Đã cài trong `plc_bridge.py` vs Mở rộng Giai đoạn 1 (`PlcWorker`)
+| Hạng mục | Đã cài (`plc_bridge.py`) | Mở rộng Giai đoạn 1 (`PlcWorker`) |
+| :--- | :--- | :--- |
+| **Thanh ghi đã sử dụng** | `DI 0` (`THRU_BEAM`), `COIL 1..3`, `HR 1..3` | Đủ `DI 0..7`, `IR 0..5`, `COIL 1..4`, `HR 0..5` |
+| **Watchdog** | `1` chiều (`watchdog_seconds = 0.5`) | `2` chiều (`200 ms` đảo bit / `600 ms` timeout) |
+| **Điều khiển chuyển động** | Xuất quyền khóa liên động kiểm định | Đủ lệnh `MOVE_TRAY`, `OPEN_DOOR`, `CLOSE_DOOR`, `LOCK_ALL_SAFE` + `CMD_SEQ/ACK` |
+| **Quản lý socket 24/7** | Gọi trực tiếp qua `transport` | `1` Worker Thread + `Queue` + đọc gộp `50 ms` + reconnect `0.5s → 5s` |
+
 ## 4. Quy trình Hoạt động
 ```mermaid
 flowchart LR

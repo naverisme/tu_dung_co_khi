@@ -10,8 +10,9 @@
 
 ## 3. Logic Cốt lõi
 1. **Ưu tiên kênh xác định:** RFID/QR + PIN phản hồi `< 5 ms`, không bị ảnh hưởng bởi khẩu trang, kính bảo hộ, dầu mỡ hay ngược sáng trong xưởng cơ khí.
-2. **Chống đọc lặp (Debounce):** bỏ qua cùng một UID quẹt liên tiếp trong `1.5–2.0s` để tránh mở nhầm phiên kế tiếp.
+2. **Chống đọc lặp & làm sạch chuỗi HID:** bỏ qua cùng một UID quẹt liên tiếp trong `1.5s`; cắt ký tự `\r\n`, chuẩn hóa chữ hoa (`UPPER_HEX`) và từ chối chuỗi ngoài `[4..32]` ký tự.
 3. **Bảo vệ dữ liệu nhạy cảm:** xóa chuỗi PIN ngay sau khi gửi sang `bao_mat/`, tuyệt đối không lưu plaintext hay in ra log.
+4. **Tiêu chí nghiệm thu (DoD):** đọc giả lập `100/100` thẻ đúng UID, chống lặp quẹt nhanh trong `1.5s`, và không xuất hiện chuỗi PIN trong log kiểm thử.
 
 ## 4. Quy trình Hoạt động
 ```mermaid

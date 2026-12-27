@@ -1,33 +1,40 @@
 # Đặc tả Thị giác Đồ vật (`src/tang_2_logic_va_thi_giac/thi_giac_do_vat/`)
 
 ## 1. Mục đích & Ranh giới
-- **Mục đích:** Giải quyết toàn bộ bài toán **định vị khay, kiểm đếm số lượng dụng cụ, phát hiện tràn viền nguy hiểm cơ khí, dị vật (`FOD`), đổi tráo ngầm và vật giả đồng hình**.
-- **Ranh giới:** Module thuần toán học thị giác; **cấm** import `thi_giac_khuon_mat/`, Tầng 1, Tầng 3, Tầng 4 hoặc FastAPI.
+- **Mục đích:** Định vị khay xác định, kiểm đếm số lượng dụng cụ, phát hiện tràn viền cơ khí, dị vật (`FOD`), đổi tráo ngầm và vật giả đồng hình — **ưu tiên đo đạc hình học xác định, không giao an toàn cơ khí cho AI phỏng đoán**.
+- **Ranh giới:** Module thuần thị giác; **cấm** import `thi_giac_khuon_mat/`, Tầng 1, Tầng 3, Tầng 4 hoặc FastAPI.
 
-## 2. Đặc tính Vật lý, Hình học & Bề mặt Nhận diện Bất biến
-| Nhóm đặc tính | Biểu diễn kỹ thuật trong code | Ý nghĩa vật lý chống nhiễu thực địa |
+## 2. Đặc tính Vật lý, Hình học & Bảng Ngưỡng Xác thực từ Code
+Mọi thông số dưới đây khớp trực tiếp với mã nguồn (`geometry.py`, `pocket_evaluator.py`, `change_detector.py`, `material_verifier.py`):
+
+| Nhóm / Tham số | Giá trị thực tế trong code | Cơ sở vật lý & tác dụng |
 | :--- | :--- | :--- |
-| **Hình học ống kính & khay** | Ma trận nội tại `(K, D)` + 4 thẻ AprilTag `36h11` / ArUco sub-pixel → Homography `800×400 @ 2 px/mm` | Triệt lệch khung ảnh, xoay/lệch khay và méo ống kính trong `21.35 ms` trên Pi 4 |
-| **Nền rỗng tham chiếu** | `baseline_lab_f32` + độ lệch chuẩn bền vững **MAD** qua đa khung hình rỗng | Chống báo lỗi giả do bụi thưa và nhiễu cảm biến |
-| **Vùng lõi & vành hốc** | `PocketMaskCache` cắt ROI sát hốc + khoảng cách Euclid chính xác **`cv2.DIST_MASK_PRECISE`** (`ring_dilate_px=10`, `min_spillover_ring_coverage=0.05`) | Tách biệt dụng cụ nằm cách nhau chỉ `6 px` (không `dilate` toàn cục gây gộp nhầm) |
-| **Chống bóng đổ & lóa crôm** | Chuyển không gian `CIE Lab` (tính 1 lần dùng chung) + lọc bóng đổ **Lambertian RGB-ratio** (`std_r ≤ 0.045`) chỉ trên pixel thay đổi | Loại bóng đổ mềm của thành khay trên nền màu và giữ nguyên thân dụng cụ crôm bị lóa sáng thành 1 khối |
-| **Đặc trưng hình dáng cục bộ** | HOG 8 hướng + chiếu trục 16 ngăn (16-bin axis profiles) + so khớp trực tiếp `before-vs-after` | Bắt đổi tráo 1-1 trên các hốc không khai báo mà vẫn chống trôi ánh sáng |
-| **Đặc trưng bề mặt / vật liệu** | `DeterministicTexturePatchBackend` (lưới `4×4` patch) + tùy chọn `OnnxEmbeddingBackend` (`MobileNetV3-Small INT8`) | Phủ quyết miếng bìa/nhựa giả có cùng đường bao hình học (`MATERIAL_SPOOF_SUSPECTED`) |
+| **Nắn phẳng (`geometry.py`)** | `reproj_err <= 2.0 px` (`800×400 @ 2 px/mm`), `area >= 100.0 px²` | Chặn tứ giác suy biến / lệch khung ảnh trong `21.35 ms` trên Pi 4 |
+| **Bù sáng (`compensate_illumination_lab`)** | `gain ∈ [0.65, 1.55]`, `|l_offset| <= 45.0`, `max(|da|, |db|) <= 22.0`, `max_bg_p90_lab = 18.0` | Căn chỉnh độ sáng/sắc độ theo vùng nền ổn định (`>= 64 px`) |
+| **Ngưỡng khác biệt từng hốc** | `T = max(22.0, 3.5 × MAD_sigma)`, `core_erode_px = 3`, `ring_dilate_px = 10` | Triệt nhiễu cảm biến & bụi thưa; cache `cv2.DIST_MASK_PRECISE` |
+| **Trễ 3 vùng (Hysteresis)** | `VACANT` (`<= 0.015` & CC `< 24 px`), `OCCUPIED` (`>= 0.05`), giữa = `REVIEW_REQUIRED` | Tách rõ vật thật, bụi nhỏ và vùng không chắc chắn |
+| **Tràn viền cơ khí (`HAZARD`)** | `ring_coverage >= 0.05` **AND** (`spillover > 0.18` **OR** `outside_mm > 4.0 mm`) | Chặn lỗi va quệt cơ khí khi xoay khay; không gộp 2 hốc cách `6 px` |
+| **Dị vật (`FOD`)** | `area >= 25.0 mm²` **AND** `area >= 60 px` ngoài vùng hốc | Bắt ốc vít, chìa khóa, giẻ rơi trên mặt khay |
+| **Lọc bóng đổ mềm + Lambertian** | `L_drop >= 8.0`, `chroma_delta <= 10.0`, `grad_inc <= 18.0`; `std_r <= 0.045` (RGB-ratio chỉ trên pixel đổi) | Loại bóng đổ thành khay trên nền màu & giữ nguyên dụng cụ crôm bị lóa |
+| **Đặc trưng hình dáng & góc** | HOG `8` ngăn (`cos >= 0.65`), chiếu trục `16` ngăn (`L1 <= 0.38`), `|ΔL| <= 16%`, `|ΔW| <= 22%`, `|Δθ| <= 15°` | Phát hiện đặt sai kích cỡ / sai chiều dụng cụ |
+| **Chống đổi tráo (`change_detector.py`)** | `pixel_lab_threshold = 20.0`, `swap_changed_ratio = 0.10` (chỉ hốc tĩnh `≠ VACANT`) | Bắt đổi tráo 1-1 không khai báo giữa ảnh `BEFORE` và `AFTER` |
+| **Xác thực vật liệu Tầng 2** | `min_global_cosine = 0.88`, `min_patch_cosine = 0.78`, `max_bad_patch_fraction = 0.25` (lưới `4×4` patch) | Phủ quyết miếng bìa/nhựa giả cùng hình dáng (`MATERIAL_SPOOF_SUSPECTED`) |
+| **Hốc linh kiện rời (`BULK_BIN`)** | `snapped = round((W - tare) / unit_g)`, `|raw - snapped| <= tolerance_fraction` (`0 < tol < 0.5`) | Lượng tử hóa số nguyên; nằm lơ lửng → `REVIEW_REQUIRED` |
 
 ## 3. Logic Cốt lõi
-1. **Tầng 1 Hình học Xác định (Quyền phủ quyết cơ khí):** đánh giá từng hốc độc lập (`VACANT`, `OCCUPIED`, `HAZARD`), quét vật lạ `FOD` ngoài vùng hốc, và phát hiện đổi tráo trực tiếp `before-vs-after` trên các hốc tĩnh **khác `VACANT`**.
-2. **Tầng 2 AI Vật liệu có chọn lọc:** **chỉ chạy** trên hốc vừa có vật mới trả (`VACANT → OCCUPIED`) hoặc nghi đổi tráo — không đốt CPU trên các hốc đứng yên.
-3. **Không bao giờ để Tầng 2 đè Tầng 1:** nếu đã có `MECHANICAL_HAZARD` hoặc `FOD_DETECTED` → khóa xoay ngay bất kể điểm vật liệu.
-4. **Cấu hình tối ưu đã đo thật trên Pi 4:** `800×400 @ 2 px/mm`, `t=4` → `p50 = 550.25 ms / 2 khung`, `rect = 21.35 ms`, `diff = 71.11 ms`, `insp = 185.05 ms`, `RSS = 143.6 MB`.
+1. **Tính `CIE Lab` và `Sobel` đúng 1 lần** rồi dùng chung cho cả kiểm định hốc và `change_detector.py`.
+2. **Tầng 2 chạy có chọn lọc:** chỉ kích hoạt `MaterialVerifierV2` trên hốc mới trả (`VACANT → OCCUPIED`) hoặc nghi đổi tráo — không tốn CPU trên hốc đứng yên.
+3. **Thứ tự ưu tiên cứng:** cảnh báo Tầng 1 (`HAZARD`, `FOD`, `REVIEW`) luôn thắng Tầng 2.
+4. **Đo thực tế Raspberry Pi 4 (ARM64):** `800×400 @ 2 px/mm`, `t=4` → `p50 = 550.25 ms / 2 khung`, `rect = 21.35 ms`, `diff = 71.11 ms`, `insp = 185.05 ms`, `RSS = 143.6 MB`.
 
 ## 4. Quy trình Hoạt động
 ```mermaid
 flowchart LR
     RAW["Anh BEFORE / AFTER"] --> RECT["geometry.py: Undistort + AprilTag + 800x400"]
     RECT --> LAB["Chuyen CIE Lab 1 lan duy nhat"]
-    LAB --> INSP["pocket_evaluator.py: Core/Ring + Shadow Filter + FOD"]
+    LAB --> INSP["pocket_evaluator.py: Core/Ring + Shadow + FOD"]
     LAB --> DIFF["change_detector.py: Before-vs-After hocs tinh"]
-    INSP --> MAT["material_verifier.py: Chi chay hoc moi tra / trao"]
+    INSP --> MAT["material_verifier.py: Chi chay hoc tra / trao"]
     DIFF --> MAT
     MAT --> OUT["TrayInspectionV2 + StaticPocketDiff"]
 ```
@@ -35,12 +42,12 @@ flowchart LR
 ## 5. Xử lý Lỗi & Chế độ An toàn
 | Mã lỗi | Tình huống | Hành động |
 | :---: | :--- | :--- |
-| `E103` | `MATERIAL_SPOOF_SUSPECTED` / `UNDECLARED_SWAP_DETECTED` | Đẩy phiếu sai lệch lên Supervisor, giữ ảnh `INCIDENT_180D` |
-| `E104` | Vật tràn viền (`MECHANICAL_HAZARD`) hoặc vật lạ (`FOD_DETECTED`) | **Khóa xoay PLC (`0`)** |
-| `E105` | Không bắt đủ 4 AprilTag hoặc thiếu file model `.onnx` | Fails closed (`REVIEW_REQUIRED` / ném lỗi rõ ràng) |
+| `E103` | `MATERIAL_SPOOF_SUSPECTED` / `UNDECLARED_SWAP_DETECTED` | Sinh phiếu sai lệch, giữ ảnh `INCIDENT_180D` |
+| `E104` | `MECHANICAL_HAZARD` / `FOD_DETECTED` | **Khóa xoay PLC (`0`)** |
+| `E105` | `reproj_err > 2.0 px`, thiếu tag, thiếu file `.onnx`, hoặc cân lơ lửng | Fail-closed (`REVIEW_REQUIRED` / ném lỗi rõ ràng) |
 
 ## 6. Cấu trúc File & Kiểm chứng
 - `geometry.py` · `pocket_evaluator.py` · `change_detector.py` · `material_verifier.py`
 - `scripts/`: `benchmark_desktop.py`, `benchmark_rpi4.py`
-- `tests/test_thi_giac_do_vat.py` (15 ca kiểm thử: bụi, 6px, lóa crôm, bóng đổ, FOD, tràn viền, đổi tráo, vật giả, AprilTag, `LoadCell`, ảnh thật `test1`).
+- `tests/test_thi_giac_do_vat.py` (15 ca kiểm thử: bụi, 6px, lóa crôm, bóng đổ, FOD, tràn viền, đổi tráo, vật giả, AprilTag, LoadCell, ảnh thật `test1`).
 - Tài liệu chi tiết: [quy_trinh_setup_va_thi_giac.md](../../../docs/02_tang_2_logic_va_thi_giac/quy_trinh_setup_va_thi_giac.md).

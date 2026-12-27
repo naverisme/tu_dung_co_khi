@@ -4,10 +4,15 @@
 - **Mục đích:** Màn hình cảm ứng tối giản tại tủ dành riêng cho `OPERATOR` mượn/trả dụng cụ trong `< 15 giây`.
 - **Ranh giới:** **Chỉ chạy tại tủ (`Local-Only 127.0.0.1` / Native Qt6)**; không có menu cài đặt, không xem được giao dịch người khác, không tự bỏ qua lỗi.
 
-## 2. Đặc tính & Hợp đồng Dữ liệu
-- Nút bấm cảm ứng `≥ 56–64 px`, tương phản cao cho môi trường xưởng, tích hợp bàn phím số ảo.
-- Ngôn ngữ tiếng Việt ngắn gọn, đồng bộ màu trạng thái với đèn tháp (Xanh / Vàng / Đỏ).
-- Chỉ nhận trạng thái phiên từ FSM W1 (`IDLE`, `AUTHENTICATED`, `POSITIONING_TRAY`, `DOOR_OPEN`, `SELF_FIX_LOOP`, `COMMIT_PASS`, `LOCKED_DISCREPANCY`).
+## 2. Đặc tính & Danh mục Màn hình (`SCR-OP-01..04`)
+| Mã màn hình | Tên | Lệnh gửi / Sự kiện nhận | Ràng buộc UX & An toàn |
+| :---: | :--- | :--- | :--- |
+| `SCR-OP-01` | Chờ quẹt thẻ | Nhận `RFID_SCANNED`, gửi `LOGIN_RFID_PIN` | Bàn phím số `≥ 56 px`, ẩn nút cài đặt |
+| `SCR-OP-02` | Chọn đồ mượn/trả | Gửi `SELECT_TRAY_INTENT` (`BORROW`/`RETURN`) | Chỉ hiện nhóm đồ user được phép, idle `45s` |
+| `SCR-OP-03` | Mở / đóng cửa | Nhận `DOOR_OPEN`, `DOOR_CLOSED_SAFE` | Đồng hồ đếm ngược `120s`, nhắc rõ chắn tia Z |
+| `SCR-OP-04` | Kết quả kiểm định | Nhận `COMMIT_PASS`, `SELF_FIX_LOOP`, `LOCKED` | Xanh tự thoát `3s`; vòng đỏ hốc lỗi `≤ 2` lượt |
+
+**Tiêu chí nghiệm thu (DoD):** hoàn tất 1 lượt mượn/trả `≤ 5` lần chạm, `0` tài nguyên CDN ngoài, gọi lệnh mở cửa từ IP khác `127.0.0.1` bị chặn `E303`.
 
 ## 3. Logic Cốt lõi
 1. **4 màn hình tuyến tính:** `Quẹt thẻ RFID + PIN` → `Chọn đồ mượn/trả` → `Mở/đóng cửa + đếm ngược 120s` → `Kết quả PASS / Vòng đỏ hốc lỗi`.

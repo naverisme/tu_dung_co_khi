@@ -1,6 +1,6 @@
 # Lộ trình Phát triển Phần mềm (ROADMAP)
 
-Theo dõi trạng thái thực tế của từng đầu việc từ **lõi đã kiểm chứng (`src/vision_v2/`)** đến **hệ thống tủ công nghiệp chạy 24/7 trên Raspberry Pi 4**.
+Theo dõi trạng thái thực tế của từng đầu việc từ **lõi đã kiểm chứng (`src/tang_2_logic_va_thi_giac/`)** đến **hệ thống tủ công nghiệp chạy 24/7 trên Raspberry Pi 4**.
 
 > Cập nhật trạng thái `[x]` chỉ khi đã có kiểm thử tự động hoặc bằng chứng đo đạc thực nghiệm.
 

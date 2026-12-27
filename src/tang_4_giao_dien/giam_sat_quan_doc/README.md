@@ -4,9 +4,15 @@
 - **Mục đích:** Màn hình nghiệp vụ cho `SUPERVISOR` theo dõi tồn kho, xử lý sai lệch, giải tỏa khóa khay và xuất báo cáo kiểm toán.
 - **Ranh giới:** Mở được trên LAN nội bộ (HTTPS), nhưng **mở tủ khẩn cấp bắt buộc có mặt tại tủ (`127.0.0.1`)**. Không được sửa tham số Vision hoặc xóa lịch sử.
 
-## 2. Đặc tính & Hợp đồng Dữ liệu
-- **4 tab chức năng:** (1) Hàng đợi sai lệch (`Discrepancy Inbox`) kèm ảnh `Before / After / Overlay`, (2) Tồn kho & đồ quá hạn, (3) Lịch sử giao dịch bất biến, (4) Xuất báo cáo CSV/PDF.
-- **Biên bản giải tỏa bắt buộc:** `supervisor_id`, `resolution_code` (`CONFIRMED_LOSS`, `FALSE_ALARM_RESCAN`, `REPLACED_TOOL`, `SCRAPPED_DAMAGED`), `resolution_note` (không để trống).
+## 2. Đặc tính & Danh mục Màn hình (`SCR-SUP-01..04`)
+| Mã màn hình | Tên | Lệnh gửi / Dữ liệu đọc | Ràng buộc Bảo mật |
+| :---: | :--- | :--- | :--- |
+| `SCR-SUP-01` | Hàng đợi sai lệch | Đọc `discrepancies`, ảnh `BEFORE/AFTER/OVERLAY` | Xác thực lại `SHA-256` ảnh trước khi hiển thị |
+| `SCR-SUP-02` | Chi tiết & Giải tỏa | Gửi `ACCEPT_OBSERVED_STATE`/`KEEP_LEDGER_STATE`/`MARK_LOST` | Bắt buộc `Re-Auth (60s)`, `note` không rỗng, cấm tự duyệt (`E304`) |
+| `SCR-SUP-03` | Tồn kho & Quá hạn | Đọc `pockets`, `holder_user_id`, thời gian giữ | Cho phép khóa tạm tài khoản `OPERATOR` |
+| `SCR-SUP-04` | Lịch sử & Báo cáo | Xuất CSV/PDF từ `transactions` (chỉ đọc) | Ghi vết người xuất vào `audit_logs` |
+
+**Tiêu chí nghiệm thu (DoD):** không giải tỏa được khi thiếu `Re-Auth` hoặc khi `actor == culprit`; mọi biên bản giải tỏa lưu vĩnh viễn và hạ `open_discrepancy_count`.
 
 ## 3. Logic Cốt lõi
 1. **Xác thực lại (Re-Auth):** mọi lệnh giải tỏa/mở khẩn/khóa tạm công nhân đều yêu cầu nhập lại PIN/mật khẩu (`token` hết hạn sau `60s`).

@@ -4,12 +4,15 @@
 - **Mục đích:** Màn hình kỹ thuật cho `ADMIN / ENGINEER` cài đặt khay mới an toàn, chẩn đoán trực tiếp I/O PLC/Camera, quản trị user và bảo trì hệ thống 24/7 trên Pi 4.
 - **Ranh giới:** Chỉ cho phép từ Admin VLAN / IP allowlist (HTTPS) hoặc tại tủ. **Cấm** xóa/sửa trực tiếp `transactions` và `audit_logs`.
 
-## 2. Đặc tính & Hợp đồng Dữ liệu
-- **4 phân khu:**
-  1. `Setup Wizard` (`MAINTENANCE_MODE → DRAFT → DRY-RUN → VERIFIED → PUBLISH vN / ROLLBACK`).
-  2. `Live Diagnostics`: trạng thái `DI0..DI7`, `IR0..IR5`, test LED, live camera + 4 AprilTag.
-  3. `Quản trị User & RBAC`: tạo user, gán RFID, reset PIN/Password, khóa/mở tài khoản.
-  4. `Sức khỏe Pi 4 & Ops`: CPU, nhiệt độ SoC, RAM, đĩa trống, nút Backup/Restore, xuất hộp đen `.zip`.
+## 2. Đặc tính & Danh mục Màn hình (`SCR-ENG-01..04`)
+| Mã màn hình | Tên | Chức năng chính | Ràng buộc Bảo mật |
+| :---: | :--- | :--- | :--- |
+| `SCR-ENG-01` | Setup Wizard khay | `MAINTENANCE_MODE → DRAFT → DRY-RUN → PUBLISH vN / ROLLBACK` | Nút `PUBLISH` khóa cứng tới khi `DRY-RUN PASS` + `Re-Auth` |
+| `SCR-ENG-02` | Chẩn đoán Live I/O | Xem `DI0..DI7`, `IR0..IR5`, test LED, live camera + 4 AprilTag | Chỉ xem/test khi khay đang `MAINTENANCE` |
+| `SCR-ENG-03` | Quản trị User & RBAC | Tạo user, gán RFID, reset PIN/Pass, đổi vai trò | Cấm tự hạ quyền `ADMIN` duy nhất cuối cùng + `Re-Auth` |
+| `SCR-ENG-04` | Sức khỏe Pi 4 & Ops | CPU, `SoC °C`, RAM, đĩa trống, Backup/Restore, xuất `.zip` | Che secret khi xuất hộp đen; `TOTP + Re-Auth` khi Restore |
+
+**Tiêu chí nghiệm thu (DoD):** publish bản mới không làm gián đoạn khay khác; `ROLLBACK` về `v(N-1)` thành công dưới `2s` và ghi diff vào `audit_logs`.
 
 ## 3. Logic Cốt lõi
 1. **Không sửa trực tiếp cấu hình đang chạy:** bắt buộc đi qua `DRAFT → DRY-RUN PASS` mới mở khóa nút `PUBLISH`.
