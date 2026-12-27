@@ -1,31 +1,19 @@
-"""Automated architecture-fitness tests guarding layer boundaries & docs integrity."""
+"""Automated architecture-fitness tests guarding the 4-layer package structure & docs."""
 
 import ast
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-VISION_V2 = ROOT / "src" / "vision_v2"
+SRC = ROOT / "src"
 
-PURE_CORE_MODULES = (
-    "types.py",
-    "geometry.py",
-    "pocket_evaluator.py",
-    "change_detector.py",
-    "material_verifier.py",
-    "reconciliation.py",
-    "ledger.py",
-    "profile_store.py",
-    "camera_capture.py",
-    "plc_bridge.py",
-)
-
-PURE_VISION_MODULES = (
-    "geometry.py",
-    "pocket_evaluator.py",
-    "change_detector.py",
-    "material_verifier.py",
-)
+EXPECTED_TOP_PACKAGES = {
+    "shared",
+    "layer1_hardware",
+    "layer2_operation_logic",
+    "layer3_data_security",
+    "layer4_interface",
+}
 
 REQUIRED_DOCS = (
     "docs/README.md",
@@ -41,6 +29,10 @@ REQUIRED_DOCS = (
     "docs/software/03-data-and-security/error-codes.md",
     "docs/software/04-user-interface/hmi-and-ops.md",
     "docs/software/decisions/0001-architecture-decisions.md",
+    "src/layer1_hardware/README.md",
+    "src/layer2_operation_logic/README.md",
+    "src/layer3_data_security/README.md",
+    "src/layer4_interface/README.md",
 )
 
 
@@ -57,29 +49,55 @@ def _imports_in_file(path: Path) -> list[str]:
     return found
 
 
-def test_core_modules_stay_decoupled_from_web_and_scripts() -> None:
-    forbidden = ("fastapi", "starlette", "src.system", "scripts")
+def _check_forbidden(files: list[Path], forbidden_prefixes: tuple[str, ...]) -> list[str]:
     violations: list[str] = []
-    for filename in PURE_CORE_MODULES:
-        path = VISION_V2 / filename
+    for path in files:
+        rel = path.relative_to(ROOT).as_posix()
         for mod in _imports_in_file(path):
-            if any(mod == bad or mod.startswith(f"{bad}.") for bad in forbidden):
-                violations.append(f"{filename} imports {mod}")
-    assert not violations, "Core modules violated web/scripts boundary:\n" + "\n".join(violations)
+            if any(mod == bad or mod.startswith(f"{bad}.") for bad in forbidden_prefixes):
+                violations.append(f"{rel} imports {mod}")
+    return violations
 
 
-def test_vision_modules_do_not_import_plc_ledger_or_camera() -> None:
-    forbidden_rel = (".plc_bridge", ".ledger", ".camera_capture", "plc_bridge", "ledger", "camera_capture")
-    violations: list[str] = []
-    for filename in PURE_VISION_MODULES:
-        path = VISION_V2 / filename
-        for mod in _imports_in_file(path):
-            if any(mod == bad or mod.startswith(f"{bad}.") or mod.endswith(bad) for bad in forbidden_rel):
-                violations.append(f"{filename} imports {mod}")
-    assert not violations, "Vision modules violated 1-way dependency rule:\n" + "\n".join(violations)
+def test_src_top_level_contains_only_four_layers_and_shared() -> None:
+    actual = {p.name for p in SRC.iterdir() if p.is_dir() and p.name != "__pycache__"}
+    assert actual == EXPECTED_TOP_PACKAGES, f"Unexpected src/ folders: {sorted(actual)}"
 
 
-def test_docs_tree_and_drawio_files_are_valid() -> None:
+def test_four_layer_acyclic_dependency_rules() -> None:
+    shared_files = list((SRC / "shared").rglob("*.py"))
+    layer1_files = list((SRC / "layer1_hardware").rglob("*.py"))
+    vision_files = list((SRC / "layer2_operation_logic" / "vision").rglob("*.py")) + [
+        SRC / "layer2_operation_logic" / "reconciliation.py",
+    ]
+    service_files = [SRC / "layer2_operation_logic" / "service.py"]
+    layer3_files = list((SRC / "layer3_data_security").rglob("*.py"))
+
+    violations = []
+    violations.extend(_check_forbidden(shared_files, (
+        "src.layer1_hardware", "src.layer2_operation_logic",
+        "src.layer3_data_security", "src.layer4_interface",
+        "fastapi", "starlette", "scripts",
+    )))
+    violations.extend(_check_forbidden(layer1_files, (
+        "src.layer2_operation_logic", "src.layer3_data_security",
+        "src.layer4_interface", "fastapi", "starlette", "scripts",
+    )))
+    violations.extend(_check_forbidden(vision_files, (
+        "src.layer1_hardware", "src.layer3_data_security",
+        "src.layer4_interface", "fastapi", "starlette", "scripts",
+    )))
+    violations.extend(_check_forbidden(service_files, (
+        "src.layer4_interface", "fastapi", "starlette", "scripts",
+    )))
+    violations.extend(_check_forbidden(layer3_files, (
+        "src.layer1_hardware", "src.layer4_interface",
+        "fastapi", "starlette", "scripts",
+    )))
+    assert not violations, "Architecture boundary violations:\n" + "\n".join(violations)
+
+
+def test_docs_tree_layer_readmes_and_drawio_files_are_valid() -> None:
     missing = [rel for rel in REQUIRED_DOCS if not (ROOT / rel).is_file()]
     assert not missing, "Missing required documentation files:\n" + "\n".join(missing)
 

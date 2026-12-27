@@ -29,7 +29,7 @@ def main() -> None:
     ip = _lan_ip()
     print(f"V2 Headless Pi 4 Simulator listening on http://{args.host}:{args.port}/")
     print(f"Open from your PC browser: http://{ip}:{args.port}/")
-    uvicorn.run("src.vision_v2.app:app", host=args.host, port=args.port, reload=False)
+    uvicorn.run("src.layer4_interface.app:app", host=args.host, port=args.port, reload=False)
 
 
 if __name__ == "__main__":

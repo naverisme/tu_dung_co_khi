@@ -1,6 +1,6 @@
 # Tầng 1 — Camera, Cảm biến, RFID & Cabinet I/O
 
-- **Mã tham chiếu hiện có:** [`src/vision_v2/camera_capture.py`](../../../src/vision_v2/camera_capture.py)
+- **Mã tham chiếu hiện có:** [`src/layer1_hardware/camera/camera_capture.py`](../../../src/layer1_hardware/camera/camera_capture.py)
 
 ---
 

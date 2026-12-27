@@ -1,6 +1,0 @@
-{
-  "module": "chuẩn_hóa_ảnh",
-  "bắt_buộc_bgr_uint8": true,
-  "khử_méo_lens": "khi_có_calibration",
-  "không_tự_tạo_calibration": true
-}

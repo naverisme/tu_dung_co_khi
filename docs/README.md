@@ -28,6 +28,6 @@
 
 ---
 
-## 3. Lưu trữ Hồ sơ Nhóm 8 Trụ Cột DCA (`docs/dca/`)
+## 3. Lưu trữ Nguyên mẫu Cũ
 
-Bộ tài liệu phân tích nhóm trước đó (8 trụ cột `01-product/` → `08-delivery/` và `database.dbml`) được gom gọn tại [docs/dca/README.md](dca/README.md) để tra cứu lịch sử mà không trộn lẫn với kiến trúc phần mềm Pi 4 mới.
+Bộ tài liệu phân tích nhóm 8 trụ cột DCA cũ (`docs/dca/` & `docs-clarifications.md`) đã được cất gọn khỏi cây làm việc chính vào `.archive/legacy_v1_prototype/docs_dca/` (local) và vẫn lưu giữ nguyên vẹn trong lịch sử Git (commit `e8bc0eb` và `4d4a7e7`) để tránh gây nhầm lẫn với kiến trúc 4 tầng hiện hành.

@@ -9,8 +9,9 @@ Theo dõi trạng thái thực tế của từng đầu việc từ **lõi đã 
 ## Giai đoạn 0 — Nền tảng & Lõi Vision V2 (Đã hoàn thành)
 
 - [x] Chuẩn hóa cấu trúc dự án, `pyproject.toml`, `requirements.txt`, `requirements-rpi4.txt`.
-- [x] Xây dựng lõi kiểm soát số lượng xác định [`src/vision_v2/`](../src/vision_v2/) (Tầng 1 Hình học, chống bóng đổ Lambertian, chống đổi tráo trực tiếp `before-vs-after`, Tầng 2 AI vật liệu Veto, Đối soát 3 chiều, `BULK_BIN` LoadCell snapping).
-- [x] Xây dựng `CustodyLedgerV2` (SQLite WAL), `ProfileStore` nguyên tử (SHA-256), `LockedCameraCapturer`, `PlcInterlockBridge` (Watchdog 500 ms, Nonce, Thru-Beam Z, Write-then-Readback).
+- [x] Tách và chuẩn hóa toàn bộ mã nguồn `src/` thành 4 thư mục tầng (`layer1_hardware`, `layer2_operation_logic`, `layer3_data_security`, `layer4_interface`) + `shared/` khớp 1-1 với `docs/software/`, cất nguyên mẫu v1 vào `.archive/legacy_v1_prototype/`.
+- [x] Lõi kiểm soát số lượng xác định [`src/layer2_operation_logic/`](../src/layer2_operation_logic/) (Tầng 1 Hình học, chống bóng đổ Lambertian, chống đổi tráo trực tiếp `before-vs-after`, Tầng 2 AI vật liệu Veto, Đối soát 3 chiều, `BULK_BIN` LoadCell snapping).
+- [x] `CustodyLedgerV2` (SQLite WAL), `ProfileStore` nguyên tử (SHA-256), `LockedCameraCapturer`, `PlcInterlockBridge` (Watchdog 500 ms, Nonce, Thru-Beam Z, Write-then-Readback).
 - [x] Đóng gói & chạy thật trên **Raspberry Pi 4 ARM64**: đạt `11/11` kịch bản giả lập (`p50 = 471.2 ms`), cấu hình tối ưu `800×400 @ 2 px/mm` (`p50 = 550.25 ms / 2 khung`, `rect = 21.35 ms`, `RSS = 143.6 MB`).
 - [x] Chuẩn hóa bộ tài liệu 4 tầng + 2 sơ đồ `.drawio` + khóa ranh giới kiến trúc bằng `tests/test_architecture_boundaries.py`.
 
@@ -51,4 +52,4 @@ Theo dõi trạng thái thực tế của từng đầu việc từ **lõi đã 
 - [ ] Xây dựng 3 màn hình tách biệt: `Operator` (Local-Only), `Supervisor` (Hàng đợi sai lệch + giải tỏa), `Engineer/Admin` (Setup Wizard + Live I/O PLC Diagnostics).
 - [ ] Cấu hình Raspberry Pi 4 chạy 24/7: `OverlayFS` Read-Only RootFS, Hardware Watchdog (`/dev/watchdog`), `RTC DS3231` + `chrony`, `USBGuard`, `nftables`, `systemd` services.
 - [ ] Xây dựng tác vụ nền `Housekeeping` (`WAL checkpoint`, online `sqlite3.backup()`, kiểm tra nhiệt độ/đĩa), nút xuất hộp đen lỗi `.zip`, và cập nhật ký số `Ed25519` A/B tự hoàn nguyên.
-- [ ] Bọc `pytest.importorskip` cho 2 test chỉ chạy trên Desktop trong `tests/test_vision_v2_quantity_control.py` để bộ test gói Pi 4 đạt 100% pass.
+- [x] Đã bọc `pytest.importorskip` cho test bundle Desktop trong `tests/test_quantity_control.py` để bộ test gói Pi 4 chạy sạch 100% pass.

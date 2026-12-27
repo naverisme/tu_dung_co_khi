@@ -1,6 +1,0 @@
-{
-  "module": "tách_nền_khay",
-  "đầu_vào_bắt_buộc": ["ảnh_khay_trống_đã_duyệt", "ảnh_hiện_tại_đã_đăng_ký"],
-  "đầu_ra": ["foreground_mask", "uncertain_mask", "background_difference"],
-  "không_giả_định_rãnh_hay_slot": true
-}

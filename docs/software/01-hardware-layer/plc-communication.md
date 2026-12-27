@@ -1,7 +1,7 @@
 # Tầng 1 — Giao tiếp Truyền thông & Khóa liên động PLC
 
 - **Sơ đồ chi tiết (.drawio):** [plc_layer_architecture.drawio](../00-architecture/diagrams/plc_layer_architecture.drawio)
-- **Mã tham chiếu hiện có:** [`src/vision_v2/plc_bridge.py`](../../../src/vision_v2/plc_bridge.py)
+- **Mã tham chiếu hiện có:** [`src/layer1_hardware/plc/plc_bridge.py`](../../../src/layer1_hardware/plc/plc_bridge.py)
 
 ---
 

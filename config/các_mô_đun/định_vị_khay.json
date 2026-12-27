@@ -1,7 +1,0 @@
-{
-  "module": "định_vị_khay",
-  "thứ_tự_chiến_lược": ["setup_thủ_công", "aruco", "đường_biên", "mô_hình"],
-  "kích_thước_ảnh_nắn": [800, 400],
-  "không_lưu_tọa_độ_khay": true,
-  "yêu_cầu_bốn_góc": true
-}

@@ -13,17 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.vision_v2 import (
-    CustodyLedgerV2,
-    FiducialSpec,
-    PocketSpec,
-    QuantityControlServiceV2,
-    TransactionRequestV2,
-    build_tray_profile_v2,
-    compare_before_after_pockets,
-    inspect_tray_v2,
-    render_fiducial_tray_canvas,
-)
+from src.layer2_operation_logic.service import QuantityControlServiceV2
+from src.layer2_operation_logic.vision.change_detector import compare_before_after_pockets
+from src.layer2_operation_logic.vision.geometry import render_fiducial_tray_canvas
+from src.layer2_operation_logic.vision.pocket_evaluator import build_tray_profile_v2, inspect_tray_v2
+from src.layer3_data_security.ledger import CustodyLedgerV2
+from src.shared.types import FiducialSpec, PocketSpec, TransactionRequestV2
 
 
 def _draw_tool(img: np.ndarray, x0: int, y0: int, x1: int, y1: int, color=(195, 200, 205)) -> None:

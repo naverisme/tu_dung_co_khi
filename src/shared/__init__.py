@@ -1,0 +1,47 @@
+"""Shared immutable data contracts and unified error codes across all 4 layers."""
+
+from .error_codes import ErrorCode
+from .types import (
+    CameraCalibration,
+    FiducialSpec,
+    FodDetection,
+    LoadCellReading,
+    MaterialReference,
+    MaterialVerificationResult,
+    PocketCalibration,
+    PocketMaskCache,
+    PocketMeasurement,
+    PocketSpec,
+    PocketState,
+    RectificationResult,
+    ReconciliationDecisionV2,
+    ReconciliationStatus,
+    StaticPocketDiff,
+    StorageMode,
+    TransactionRequestV2,
+    TrayInspectionV2,
+    TrayProfileV2,
+)
+
+__all__ = [
+    "CameraCalibration",
+    "ErrorCode",
+    "FiducialSpec",
+    "FodDetection",
+    "LoadCellReading",
+    "MaterialReference",
+    "MaterialVerificationResult",
+    "PocketCalibration",
+    "PocketMaskCache",
+    "PocketMeasurement",
+    "PocketSpec",
+    "PocketState",
+    "RectificationResult",
+    "ReconciliationDecisionV2",
+    "ReconciliationStatus",
+    "StaticPocketDiff",
+    "StorageMode",
+    "TransactionRequestV2",
+    "TrayInspectionV2",
+    "TrayProfileV2",
+]

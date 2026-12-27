@@ -1,6 +1,6 @@
 # Tầng 2 — Quy trình Setup Khay & Lõi Kiểm chứng Đa tầng
 
-- **Mã tham chiếu hiện có:** [`src/vision_v2/`](../../../src/vision_v2/) (`geometry.py`, `pocket_evaluator.py`, `change_detector.py`, `material_verifier.py`, `reconciliation.py`, `profile_store.py`)
+- **Mã tham chiếu hiện có:** [`src/layer2_operation_logic/`](../../../src/layer2_operation_logic/) (`vision/geometry.py`, `vision/pocket_evaluator.py`, `vision/change_detector.py`, `vision/material_verifier.py`, `reconciliation.py`) và [`src/layer3_data_security/profile_store.py`](../../../src/layer3_data_security/profile_store.py)
 
 ---
 

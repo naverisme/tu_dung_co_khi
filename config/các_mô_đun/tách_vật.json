@@ -1,5 +1,0 @@
-{
-  "module": "tách_vật",
-  "đầu_ra": ["tool_foreground_mask", "object_contours", "uncertain_mask"],
-  "không_giả_định_cả_khay_cùng_loại_vật": true
-}

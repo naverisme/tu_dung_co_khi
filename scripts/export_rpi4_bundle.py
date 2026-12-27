@@ -27,9 +27,9 @@ fi
 source .venv/bin/activate
 python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements-rpi4.txt
-python3 -m pytest tests/test_vision_v2_quantity_control.py tests/test_vision_v2_simulator.py -q
+python3 -m pytest tests/test_quantity_control.py tests/test_simulator.py -q
 python3 scripts/benchmark_rpi4_v2.py | tee rpi4_benchmark_result.json
-python3 -c "import json, tempfile; from pathlib import Path; from src.vision_v2 import HeadlessPiSimulatorV2; d = tempfile.mkdtemp(); r = HeadlessPiSimulatorV2(Path(d) / 'sim.sqlite3').run_all_scenarios(False); Path('rpi4_sim_suite_result.json').write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding='utf-8'); print('Suite:', r['passed_expectations'], '/', r['total'], 'p50=', r['p50_total_ms'], 'ms', 'p95=', r['p95_total_ms'], 'ms')"
+python3 -c "import json, tempfile; from pathlib import Path; from src.layer4_interface.simulator import HeadlessPiSimulatorV2; d = tempfile.mkdtemp(); r = HeadlessPiSimulatorV2(Path(d) / 'sim.sqlite3').run_all_scenarios(False); Path('rpi4_sim_suite_result.json').write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding='utf-8'); print('Suite:', r['passed_expectations'], '/', r['total'], 'p50=', r['p50_total_ms'], 'ms', 'p95=', r['p95_total_ms'], 'ms')"
 echo "Done. Send rpi4_benchmark_result.json and rpi4_sim_suite_result.json back for ARM64 analysis."
 echo "To inspect interactively in browser from PC, run: bash start_sim_server_rpi4.sh"
 """
@@ -58,14 +58,15 @@ def _add_script(tar: tarfile.TarFile, name: str, content: str) -> str:
 def export_bundle(output_path: Path, root: Path = ROOT, include_real_samples: bool = True) -> dict:
     code_files: list[Path] = [
         root / "src" / "__init__.py",
-        root / "src" / "system" / "app" / "static" / "v2_quantity.html",
+        root / "src" / "layer4_interface" / "static" / "v2_quantity.html",
         root / "scripts" / "benchmark_rpi4_v2.py",
         root / "scripts" / "run_v2_sim_server.py",
-        root / "tests" / "test_vision_v2_quantity_control.py",
-        root / "tests" / "test_vision_v2_simulator.py",
+        root / "tests" / "test_quantity_control.py",
+        root / "tests" / "test_simulator.py",
         root / "requirements-rpi4.txt",
     ]
-    code_files.extend(sorted((root / "src" / "vision_v2").glob("*.py")))
+    for pkg in ("shared", "layer1_hardware", "layer2_operation_logic", "layer3_data_security", "layer4_interface"):
+        code_files.extend(sorted((root / "src" / pkg).rglob("*.py")))
     for p in code_files:
         rel = p.relative_to(root).as_posix()
         if rel.startswith(("scratch_crops/", "data/")):

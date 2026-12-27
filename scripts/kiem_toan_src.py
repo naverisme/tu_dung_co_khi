@@ -100,7 +100,7 @@ def audit(root: Path) -> dict:
         "unused_import_candidates": import_candidates,
         "unreferenced_module_candidates": [str(path.relative_to(root)) for module, path in modules.items()
                                             if not incoming[module] and path.name != "__init__.py"
-                                            and module != "src.system.app.main"],
+                                            and module != "src.layer4_interface.app"],
         "warning": "Candidates need manual validation of reexports, dynamic imports, JS callers and scripts. No deletion performed.",
     }
 
@@ -112,10 +112,8 @@ def main():
     root = Path(__file__).resolve().parents[1]
     report = audit(root)
     if args.output:
-        import sys
-        sys.path.insert(0, str(root))
-        from src.system.thị_giác_vận_hành.tệp_nguyên_tử import ghi_json
-        ghi_json(args.output, report)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
