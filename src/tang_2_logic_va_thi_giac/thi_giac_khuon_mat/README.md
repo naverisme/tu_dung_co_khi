@@ -34,3 +34,8 @@ flowchart LR
 - `adapter.py` — `FaceVerificationResult`, `FaceVerifier`, `DisabledFaceVerifier`.
 - `tests/test_thi_giac_khuon_mat.py` — kiểm thử hành vi fail-closed mặc định.
 - Đặc tả con mức phát triển: [`dac_ta_dang_ky_va_xac_thuc_khuon_mat.md`](dac_ta_dang_ky_va_xac_thuc_khuon_mat.md) (`TC-FACE-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`dang_ky_khuon_mat/`](dang_ky_khuon_mat/README.md) — Thu ảnh mẫu, kiểm cổng chất lượng và lưu vector đặc trưng mã hóa.
+- [`xac_thuc_khuon_mat/`](xac_thuc_khuon_mat/README.md) — Xác minh 1-1 phụ trợ sau RFID/PIN, chạy tuần tự và giải phóng RAM.
+- [`huy_du_lieu_sinh_trac/`](huy_du_lieu_sinh_trac/README.md) — Xóa sạch dữ liệu sinh trắc khi nhân viên nghỉ việc hoặc rút đồng ý.

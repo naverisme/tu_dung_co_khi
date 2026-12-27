@@ -84,3 +84,11 @@ stateDiagram-v2
 - `__init__.py` — khung triển khai Giai đoạn 3 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Mã đối soát đã chạy thật: [`../reconciliation.py`](../reconciliation.py) · Tài liệu tổng: [quy_trinh_muon_tra_va_loi.md](../../../docs/02_tang_2_logic_va_thi_giac/quy_trinh_muon_tra_va_loi.md).
 - Đặc tả con mức phát triển: [`dac_ta_w1_session_fsm.md`](dac_ta_w1_session_fsm.md) (`TC-W1-01..10`) · [`dac_ta_w2_setup_va_w3_ngoai_le.md`](dac_ta_w2_setup_va_w3_ngoai_le.md) (`TC-W2-01..06`, `TC-W3-01..06`) · [`dac_ta_w4_nhap_hang_va_kiem_ke.md`](dac_ta_w4_nhap_hang_va_kiem_ke.md) (`TC-W4-01..08`) · [`dac_ta_w5_quan_ly_nguoi_dung.md`](dac_ta_w5_quan_ly_nguoi_dung.md) (`TC-W5-01..08`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`muon_tra/`](muon_tra/README.md) — Quy trình mượn và trả dụng cụ hàng ngày cho công nhân.
+- [`nhap_xuat_vat_tu/`](nhap_xuat_vat_tu/README.md) — Quy trình nhập vật tư bổ sung và xuất hủy dụng cụ hỏng/mòn.
+- [`kiem_ke/`](kiem_ke/README.md) — Quy trình kiểm kê định kỳ/đột xuất và ghi nhận chênh lệch tồn kho.
+- [`quan_ly_nguoi_dung/`](quan_ly_nguoi_dung/README.md) — Quy trình thêm người, cấp/đổi thẻ, phân nhóm đồ, tạm khóa và nghỉ việc.
+- [`cai_dat_khay/`](cai_dat_khay/README.md) — Quy trình bật bảo trì, hiệu chỉnh khay mới, chạy thử và phát hành/quay lui.
+- [`xu_ly_sai_lech/`](xu_ly_sai_lech/README.md) — Quy trình khóa khay, hàng đợi sự cố, đối chiếu bằng chứng và giải tỏa.

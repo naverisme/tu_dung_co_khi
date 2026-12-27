@@ -39,3 +39,8 @@ flowchart LR
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung thiết kế chờ triển khai ở Giai đoạn 4 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Đặc tả con mức phát triển: [`dac_ta_luong_setup_va_chan_doan.md`](dac_ta_luong_setup_va_chan_doan.md) (`TC-UI-ENG-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`wizard_cai_dat_khay/`](wizard_cai_dat_khay/README.md) — Luồng từng bước cài đặt khay, chạy thử và phát hành/quay lui phiên bản.
+- [`chan_doan_phan_cung/`](chan_doan_phan_cung/README.md) — Màn hình xem trực tiếp I/O PLC, camera, đèn LED và cảm biến.
+- [`quan_tri_user_va_he_thong/`](quan_tri_user_va_he_thong/README.md) — Giao diện quản trị người dùng, sức khỏe Pi 4, sao lưu và xuất hộp đen.

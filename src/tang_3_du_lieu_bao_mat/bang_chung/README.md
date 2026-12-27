@@ -54,3 +54,8 @@ flowchart LR
 - `__init__.py` — khung mở rộng cho Giai đoạn 2 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Kết hợp với `../profile_store.py` (đã có test phát hiện sửa lén `checksum` trong `../tests/test_du_lieu_va_profile.py`).
 - Đặc tả con mức phát triển: [`dac_ta_luu_tru_va_don_dia_bang_chung.md`](dac_ta_luu_tru_va_don_dia_bang_chung.md) (`TC-EV-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`luu_tru_nguyen_tu/`](luu_tru_nguyen_tu/README.md) — Ghi ảnh nguyên tử kèm SHA-256 theo cấu trúc ngày, chống hỏng khi mất điện.
+- [`chinh_sach_bao_luu/`](chinh_sach_bao_luu/README.md) — Phân hạng giữ ảnh (thường, sự cố, khóa pháp lý) và nâng hạng bảo lưu.
+- [`don_dia_va_doi_soat/`](don_dia_va_doi_soat/README.md) — Tự dọn đĩa theo ngưỡng dung lượng và đối soát file mồ côi / mất file.

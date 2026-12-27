@@ -37,3 +37,8 @@ flowchart LR
 - `tests/test_camera_capture.py` — kiểm thử xả buffer, median burst và chặn AE/AWB mở.
 - Chạy test: `python -m pytest src/tang_1_phan_cung/camera/tests/ -q`.
 - Đặc tả con mức phát triển: [`dac_ta_chup_dong_bo_va_kiem_dinh_anh.md`](dac_ta_chup_dong_bo_va_kiem_dinh_anh.md) (`TC-CAM-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`dieu_khien_chup_va_led/`](dieu_khien_chup_va_led/README.md) — Khóa AE/AWB/AF và đồng bộ bật/tắt đèn LED buồng chụp.
+- [`xu_ly_bo_dem_va_nhieu/`](xu_ly_bo_dem_va_nhieu/README.md) — Xả khung cũ trong buffer và lọc nhiễu bằng chụp cụm (Median Burst).
+- [`kiem_dinh_chat_luong_anh/`](kiem_dinh_chat_luong_anh/README.md) — Kiểm độ nét, độ sáng, phát hiện ảnh mờ/tối và tạo mã băm SHA-256.

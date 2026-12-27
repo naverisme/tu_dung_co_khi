@@ -39,3 +39,8 @@ flowchart LR
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung thiết kế chờ triển khai ở Giai đoạn 4 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Đặc tả con mức phát triển: [`dac_ta_luong_giam_sat_va_bao_cao.md`](dac_ta_luong_giam_sat_va_bao_cao.md) (`TC-UI-SUP-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`hang_doi_sai_lech/`](hang_doi_sai_lech/README.md) — Xem danh sách sai lệch, đối chiếu ảnh bằng chứng và thao tác giải tỏa.
+- [`nhap_hang_va_kiem_ke/`](nhap_hang_va_kiem_ke/README.md) — Giao diện cho Quản đốc thực hiện nhập hàng, xuất hủy và kiểm kê tại tủ.
+- [`ton_kho_va_bao_cao/`](ton_kho_va_bao_cao/README.md) — Theo dõi tồn kho, cảnh báo quá hạn, khóa tạm công nhân và xuất báo cáo.

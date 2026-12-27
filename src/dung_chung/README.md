@@ -36,3 +36,8 @@ flowchart LR
 - `scripts/kiem_toan_ma_nguon.py` — chạy `python src/dung_chung/scripts/kiem_toan_ma_nguon.py`.
 - `tests/test_ranh_gioi_kien_truc.py` — chạy `python -m pytest src/dung_chung/tests/ -q`.
 - Đặc tả con mức phát triển: [`dac_ta_chuan_hop_dong_va_kiem_toan.md`](dac_ta_chuan_hop_dong_va_kiem_toan.md) (`TC-COM-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`hop_dong_du_lieu/`](hop_dong_du_lieu/README.md) — Khung dữ liệu bất biến truyền qua biên giới 4 tầng.
+- [`ma_loi_he_thong/`](ma_loi_he_thong/README.md) — Bảng mã lỗi chuẩn hóa `E1xx–E5xx` và mức độ nghiêm trọng.
+- [`kiem_toan_kien_truc/`](kiem_toan_kien_truc/README.md) — Quy ước đặt tên, khóa ranh giới tầng và kiểm tra tự động.

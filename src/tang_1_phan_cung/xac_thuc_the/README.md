@@ -35,3 +35,8 @@ flowchart LR
 - `__init__.py` — đã khai báo hợp đồng `IdentityCredentials` và `IdentityReader`.
 - Kế hoạch mở rộng (Giai đoạn 1 trong [LO_TRINH.md](../../../docs/LO_TRINH.md)): thêm driver `rfid_hid.py`, `rfid_serial.py`, `sim_reader.py` và thư mục `tests/`.
 - Đặc tả con mức phát triển: [`dac_ta_doc_the_rfid_qr_pin.md`](dac_ta_doc_the_rfid_qr_pin.md) (`TC-ID-01..05`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`doc_the_rfid/`](doc_the_rfid/README.md) — Đọc UID từ đầu đọc HID/Serial/Wiegand, chuẩn hóa và chống quẹt lặp.
+- [`doc_ma_qr/`](doc_ma_qr/README.md) — Quét mã QR định danh nhân viên hoặc mã phiếu vật tư.
+- [`nhap_ma_pin/`](nhap_ma_pin/README.md) — Thu nhận mã PIN trên RAM và xóa ngay sau khi xác thực.

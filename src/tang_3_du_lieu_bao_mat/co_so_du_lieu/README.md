@@ -67,3 +67,8 @@ flowchart LR
 - Kiểm thử tự động: `test_standard_database_schema_enforces_single_flight_and_append_only` trong [`../tests/test_du_lieu_va_profile.py`](../tests/test_du_lieu_va_profile.py).
 - Tài liệu chi tiết: [csdl_va_phan_quyen.md](../../../docs/03_tang_3_du_lieu_bao_mat/csdl_va_phan_quyen.md).
 - Đặc tả con mức phát triển: [`dac_ta_migration_va_backup_247.md`](dac_ta_migration_va_backup_247.md) (`TC-DB-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`luoc_do_va_nang_cap/`](luoc_do_va_nang_cap/README.md) — Quản lý lược đồ SQLite WAL và cơ chế nâng cấp phiên bản migration.
+- [`so_cai_va_ton_kho/`](so_cai_va_ton_kho/README.md) — Ghi giao dịch bất biến và quản lý trạng thái tồn kho từng hốc.
+- [`sao_luu_va_phuc_hoi/`](sao_luu_va_phuc_hoi/README.md) — Checkpoint WAL định kỳ, sao lưu trực tuyến và khôi phục có kiểm checksum.

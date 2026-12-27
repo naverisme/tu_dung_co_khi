@@ -52,3 +52,9 @@ flowchart LR
 - `tests/test_thi_giac_do_vat.py` (15 ca kiểm thử: bụi, 6px, lóa crôm, bóng đổ, FOD, tràn viền, đổi tráo, vật giả, AprilTag, LoadCell, ảnh thật `test1`).
 - Tài liệu chi tiết: [quy_trinh_setup_va_thi_giac.md](../../../docs/02_tang_2_logic_va_thi_giac/quy_trinh_setup_va_thi_giac.md).
 - Đặc tả con mức phát triển: [`dac_ta_toi_uu_pi4_va_optical_drift.md`](dac_ta_toi_uu_pi4_va_optical_drift.md) (`TC-VIS-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`dinh_vi_va_nan_phang/`](dinh_vi_va_nan_phang/README.md) — Phát hiện marker/AprilTag, nắn phẳng khay và chuẩn hóa tọa độ thực.
+- [`kiem_dem_va_an_toan_hoc/`](kiem_dem_va_an_toan_hoc/README.md) — Xác định có/không từng hốc, phát hiện tràn viền cơ khí và dị vật (FOD).
+- [`phat_hien_doi_trao/`](phat_hien_doi_trao/README.md) — So sánh trước–sau trên hốc tĩnh để phát hiện đổi tráo không khai báo.
+- [`xac_thuc_vat_lieu/`](xac_thuc_vat_lieu/README.md) — Kiểm tra bề mặt/vật liệu trên hốc trả lại nhằm chặn vật giả đồng hình.

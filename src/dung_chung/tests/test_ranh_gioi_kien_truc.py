@@ -167,9 +167,31 @@ def test_every_src_module_folder_has_complete_vietnamese_spec() -> None:
         if missing_bits:
             incomplete_spec.append(f"{rel}: missing {missing_bits}")
 
-    assert checked >= 19, f"Expected >= 19 module folders, got {checked}"
+    assert checked >= 68, f"Expected >= 68 module folders (19 core + 49 components), got {checked}"
     assert not missing_readme, "Folders missing README.md:\n" + "\n".join(missing_readme)
     assert not incomplete_spec, "Incomplete module specs:\n" + "\n".join(incomplete_spec)
+
+    missing_init: list[str] = []
+    missing_open_decisions: list[str] = []
+    leaf_count = 0
+    for folder in sorted(p for p in SRC.rglob("*") if p.is_dir()):
+        rel_parts = folder.relative_to(SRC).parts
+        if any(part in ignored_names for part in rel_parts):
+            continue
+        is_component = len(rel_parts) >= 3 or (len(rel_parts) == 2 and rel_parts[0] == "dung_chung")
+        if not is_component:
+            continue
+        leaf_count += 1
+        rel = folder.relative_to(ROOT).as_posix()
+        if not (folder / "__init__.py").is_file():
+            missing_init.append(rel)
+        text = (folder / "README.md").read_text(encoding="utf-8")
+        if "## 6. Điểm Mở để Bạn Quyết định" not in text:
+            missing_open_decisions.append(rel)
+
+    assert leaf_count >= 49, f"Expected >= 49 task-level component folders, got {leaf_count}"
+    assert not missing_init, "Component folders missing __init__.py:\n" + "\n".join(missing_init)
+    assert not missing_open_decisions, "Component folders missing open-decision section:\n" + "\n".join(missing_open_decisions)
 
 
 def test_no_broken_relative_markdown_links() -> None:

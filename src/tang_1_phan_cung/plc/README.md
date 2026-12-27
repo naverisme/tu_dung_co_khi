@@ -51,3 +51,8 @@ flowchart LR
 - `tests/test_plc_bridge.py` — kiểm thử Watchdog, chưa hiệu chỉnh, chắn tia Z và nhiễu Readback.
 - Tài liệu chi tiết: [giao_tiep_plc.md](../../../docs/01_tang_1_phan_cung/giao_tiep_plc.md) · [plc_layer_architecture.drawio](../../../docs/00_kien_truc_tong_the/so_do/plc_layer_architecture.drawio).
 - Đặc tả con mức phát triển: [`dac_ta_plc_worker_va_giao_thuc.md`](dac_ta_plc_worker_va_giao_thuc.md) (`TC-PLC-01..08`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`bao_mat_va_cach_ly/`](bao_mat_va_cach_ly/README.md) — Cách ly mạng vật lý, whitelist IP, nguyên tắc đơn người ghi.
+- [`logic_bat_tay_va_watchdog/`](logic_bat_tay_va_watchdog/README.md) — Hàng đợi lệnh đơn luồng, bắt tay `CMD_SEQ/ACK`, Watchdog và Readback.
+- [`cau_hinh_va_mo_phong/`](cau_hinh_va_mo_phong/README.md) — Ánh xạ thanh ghi linh hoạt theo dòng PLC và chế độ mô phỏng.

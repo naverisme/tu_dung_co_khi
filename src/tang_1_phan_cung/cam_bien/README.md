@@ -35,3 +35,8 @@ flowchart LR
 - `__init__.py` — khung gói mở rộng.
 - Kế hoạch mở rộng (Giai đoạn 1–2 trong [LO_TRINH.md](../../../docs/LO_TRINH.md)): thêm driver `nau7802.py`, `stack_light.py`, `ups_monitor.py`, `sim_sensors.py` và thư mục `tests/`.
 - Đặc tả con mức phát triển: [`dac_ta_loadcell_va_giam_sat_ups.md`](dac_ta_loadcell_va_giam_sat_ups.md) (`TC-SEN-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`can_tai_trong/`](can_tai_trong/README.md) — Đọc LoadCell cho hốc linh kiện rời, lọc rung và hiệu chỉnh điểm không (Tare).
+- [`den_thap_va_coi/`](den_thap_va_coi/README.md) — Điều khiển đèn tháp 3 màu và nhịp còi cảnh báo theo trạng thái tủ.
+- [`giam_sat_nhiet_va_ups/`](giam_sat_nhiet_va_ups/README.md) — Theo dõi nhiệt độ SoC Pi 4 và sự kiện mất điện lưới từ UPS.

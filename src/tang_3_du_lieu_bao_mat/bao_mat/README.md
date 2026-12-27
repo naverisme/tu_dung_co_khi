@@ -43,3 +43,8 @@ flowchart LR
 - `__init__.py` — khung mở rộng cho Giai đoạn 2 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Tài liệu chi tiết: [csdl_va_phan_quyen.md](../../../docs/03_tang_3_du_lieu_bao_mat/csdl_va_phan_quyen.md).
 - Đặc tả con mức phát triển: [`dac_ta_xac_thuc_rbac_va_audit_chain.md`](dac_ta_xac_thuc_rbac_va_audit_chain.md) (`TC-SEC-01..08`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`xac_thuc_va_phien/`](xac_thuc_va_phien/README.md) — Xác thực đa yếu tố, khóa tạm khi sai nhiều lần và vòng đời phiên.
+- [`phan_quyen_rbac/`](phan_quyen_rbac/README.md) — Cưỡng chế vai trò, `Local-Only`, `Re-Auth` và cấm tự duyệt lỗi chính mình.
+- [`nhat_ky_kiem_toan/`](nhat_ky_kiem_toan/README.md) — Ghi nhật ký chuỗi băm chống sửa lén và kiểm tra toàn vẹn chuỗi.

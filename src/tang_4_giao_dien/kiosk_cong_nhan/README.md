@@ -40,3 +40,8 @@ flowchart LR
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung thiết kế chờ triển khai ở Giai đoạn 4 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Đặc tả con mức phát triển: [`dac_ta_luong_man_hinh_kiosk.md`](dac_ta_luong_man_hinh_kiosk.md) (`TC-UI-OP-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`man_hinh_dang_nhap/`](man_hinh_dang_nhap/README.md) — Màn hình chờ quẹt thẻ và nhập mã PIN cảm ứng tại tủ.
+- [`man_hinh_chon_do/`](man_hinh_chon_do/README.md) — Giao diện chọn mượn/trả dụng cụ theo nhóm quyền được cấp.
+- [`man_hinh_cua_va_ket_qua/`](man_hinh_cua_va_ket_qua/README.md) — Đếm ngược đóng cửa, hiển thị PASS, hướng dẫn tự sửa vòng đỏ hoặc báo khóa.

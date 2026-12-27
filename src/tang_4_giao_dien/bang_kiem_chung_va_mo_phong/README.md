@@ -36,3 +36,8 @@ flowchart LR
 - `tests/test_giao_dien_va_mo_phong.py` — 8 ca kiểm thử API, UI offline, bundle và 11 kịch bản giả lập.
 - Chạy server kiểm chứng: `python run_server.py` (mở `http://127.0.0.1:8000/v2-quantity`).
 - Đặc tả con mức phát triển: [`dac_ta_kich_ban_gia_lap_va_dong_goi_pi4.md`](dac_ta_kich_ban_gia_lap_va_dong_goi_pi4.md) (`TC-SIM-01..06`).
+
+### Thành phần con (khung sơ khai để bạn hoàn thiện chi tiết)
+- [`kich_ban_gia_lap/`](kich_ban_gia_lap/README.md) — Quản lý và bổ sung kịch bản kiểm chứng không cần phần cứng thật.
+- [`giao_dien_kiem_chung/`](giao_dien_kiem_chung/README.md) — Giao diện web offline chạy thử nghiệm và xem trực quan kết quả.
+- [`dong_goi_trien_khai_pi4/`](dong_goi_trien_khai_pi4/README.md) — Đóng gói sạch chạy thử trên Raspberry Pi 4, chặn dữ liệu nội bộ.
