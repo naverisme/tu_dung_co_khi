@@ -34,3 +34,4 @@ flowchart LR
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — đã khai báo hợp đồng `IdentityCredentials` và `IdentityReader`.
 - Kế hoạch mở rộng (Giai đoạn 1 trong [LO_TRINH.md](../../../docs/LO_TRINH.md)): thêm driver `rfid_hid.py`, `rfid_serial.py`, `sim_reader.py` và thư mục `tests/`.
+- Đặc tả con mức phát triển: [`dac_ta_doc_the_rfid_qr_pin.md`](dac_ta_doc_the_rfid_qr_pin.md) (`TC-ID-01..05`).

@@ -50,3 +50,4 @@ flowchart LR
 - `cau_hinh_plc.mau.json` — cấu hình mẫu IP/cổng/timeout và bản đồ thanh ghi `0-indexed`.
 - `tests/test_plc_bridge.py` — kiểm thử Watchdog, chưa hiệu chỉnh, chắn tia Z và nhiễu Readback.
 - Tài liệu chi tiết: [giao_tiep_plc.md](../../../docs/01_tang_1_phan_cung/giao_tiep_plc.md) · [plc_layer_architecture.drawio](../../../docs/00_kien_truc_tong_the/so_do/plc_layer_architecture.drawio).
+- Đặc tả con mức phát triển: [`dac_ta_plc_worker_va_giao_thuc.md`](dac_ta_plc_worker_va_giao_thuc.md) (`TC-PLC-01..08`).

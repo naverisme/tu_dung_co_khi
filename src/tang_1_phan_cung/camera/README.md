@@ -36,3 +36,4 @@ flowchart LR
 - `camera_capture.py` — `LockedCameraCapturer`, `GpioLedController`, `NoOpLedController`, `SyntheticCameraBackend`.
 - `tests/test_camera_capture.py` — kiểm thử xả buffer, median burst và chặn AE/AWB mở.
 - Chạy test: `python -m pytest src/tang_1_phan_cung/camera/tests/ -q`.
+- Đặc tả con mức phát triển: [`dac_ta_chup_dong_bo_va_kiem_dinh_anh.md`](dac_ta_chup_dong_bo_va_kiem_dinh_anh.md) (`TC-CAM-01..06`).

@@ -51,3 +51,4 @@ flowchart LR
 - `scripts/`: `benchmark_desktop.py`, `benchmark_rpi4.py`
 - `tests/test_thi_giac_do_vat.py` (15 ca kiểm thử: bụi, 6px, lóa crôm, bóng đổ, FOD, tràn viền, đổi tráo, vật giả, AprilTag, LoadCell, ảnh thật `test1`).
 - Tài liệu chi tiết: [quy_trinh_setup_va_thi_giac.md](../../../docs/02_tang_2_logic_va_thi_giac/quy_trinh_setup_va_thi_giac.md).
+- Đặc tả con mức phát triển: [`dac_ta_toi_uu_pi4_va_optical_drift.md`](dac_ta_toi_uu_pi4_va_optical_drift.md) (`TC-VIS-01..06`).

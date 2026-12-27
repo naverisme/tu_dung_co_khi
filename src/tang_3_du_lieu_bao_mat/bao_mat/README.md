@@ -42,3 +42,4 @@ flowchart LR
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung mở rộng cho Giai đoạn 2 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Tài liệu chi tiết: [csdl_va_phan_quyen.md](../../../docs/03_tang_3_du_lieu_bao_mat/csdl_va_phan_quyen.md).
+- Đặc tả con mức phát triển: [`dac_ta_xac_thuc_rbac_va_audit_chain.md`](dac_ta_xac_thuc_rbac_va_audit_chain.md) (`TC-SEC-01..08`).

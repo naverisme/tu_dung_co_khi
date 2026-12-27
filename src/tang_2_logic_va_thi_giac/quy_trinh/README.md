@@ -81,3 +81,4 @@ stateDiagram-v2
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung triển khai Giai đoạn 3 ([LO_TRINH.md](../../../docs/LO_TRINH.md)).
 - Mã đối soát đã chạy thật: [`../reconciliation.py`](../reconciliation.py) · Tài liệu tổng: [quy_trinh_muon_tra_va_loi.md](../../../docs/02_tang_2_logic_va_thi_giac/quy_trinh_muon_tra_va_loi.md).
+- Đặc tả con mức phát triển: [`dac_ta_w1_session_fsm.md`](dac_ta_w1_session_fsm.md) (`TC-W1-01..10`) · [`dac_ta_w2_setup_va_w3_ngoai_le.md`](dac_ta_w2_setup_va_w3_ngoai_le.md) (`TC-W2-01..06`, `TC-W3-01..06`).

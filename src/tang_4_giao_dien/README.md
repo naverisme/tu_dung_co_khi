@@ -34,3 +34,4 @@ flowchart TB
 ## 6. Cấu trúc File & Kiểm chứng
 - `app.py` · [`kiosk_cong_nhan/`](kiosk_cong_nhan/README.md) · [`giam_sat_quan_doc/`](giam_sat_quan_doc/README.md) · [`ky_su_setup_va_bao_tri/`](ky_su_setup_va_bao_tri/README.md) · [`bang_kiem_chung_va_mo_phong/`](bang_kiem_chung_va_mo_phong/README.md)
 - Tài liệu chi tiết: [giao_dien_hmi_va_247.md](../../docs/04_tang_4_giao_dien/giao_dien_hmi_va_247.md).
+- Đặc tả con mức phát triển: [`dac_ta_hmi_va_van_hanh_247_pi4.md`](dac_ta_hmi_va_van_hanh_247_pi4.md) (`TC-OPS-01..08`).

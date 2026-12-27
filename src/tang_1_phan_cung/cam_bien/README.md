@@ -34,3 +34,4 @@ flowchart LR
 ## 6. Cấu trúc File & Kiểm chứng
 - `__init__.py` — khung gói mở rộng.
 - Kế hoạch mở rộng (Giai đoạn 1–2 trong [LO_TRINH.md](../../../docs/LO_TRINH.md)): thêm driver `nau7802.py`, `stack_light.py`, `ups_monitor.py`, `sim_sensors.py` và thư mục `tests/`.
+- Đặc tả con mức phát triển: [`dac_ta_loadcell_va_giam_sat_ups.md`](dac_ta_loadcell_va_giam_sat_ups.md) (`TC-SEN-01..06`).

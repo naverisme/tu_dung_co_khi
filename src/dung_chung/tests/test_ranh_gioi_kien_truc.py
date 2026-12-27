@@ -198,3 +198,22 @@ def test_no_stale_legacy_references_in_docs() -> None:
             if stale_pat.search(line):
                 hits.append(f"{md.relative_to(ROOT).as_posix()}:{idx}: {line.strip()[:100]}")
     assert not hits, "Stale legacy references found in docs:\n" + "\n".join(hits)
+
+
+def test_low_level_sub_specs_exist_with_test_matrices() -> None:
+    expected_sub_specs = (
+        "src/tang_1_phan_cung/plc/dac_ta_plc_worker_va_giao_thuc.md",
+        "src/tang_1_phan_cung/camera/dac_ta_chup_dong_bo_va_kiem_dinh_anh.md",
+        "src/tang_1_phan_cung/xac_thuc_the/dac_ta_doc_the_rfid_qr_pin.md",
+        "src/tang_1_phan_cung/cam_bien/dac_ta_loadcell_va_giam_sat_ups.md",
+        "src/tang_2_logic_va_thi_giac/quy_trinh/dac_ta_w1_session_fsm.md",
+        "src/tang_2_logic_va_thi_giac/quy_trinh/dac_ta_w2_setup_va_w3_ngoai_le.md",
+        "src/tang_2_logic_va_thi_giac/thi_giac_do_vat/dac_ta_toi_uu_pi4_va_optical_drift.md",
+        "src/tang_3_du_lieu_bao_mat/co_so_du_lieu/dac_ta_migration_va_backup_247.md",
+        "src/tang_3_du_lieu_bao_mat/bao_mat/dac_ta_xac_thuc_rbac_va_audit_chain.md",
+        "src/tang_4_giao_dien/dac_ta_hmi_va_van_hanh_247_pi4.md",
+    )
+    missing = [rel for rel in expected_sub_specs if not (ROOT / rel).is_file()]
+    assert not missing, "Missing sub-specifications:\n" + "\n".join(missing)
+    no_tc = [rel for rel in expected_sub_specs if "TC-" not in (ROOT / rel).read_text(encoding="utf-8")]
+    assert not no_tc, "Sub-specifications missing TC- acceptance matrix:\n" + "\n".join(no_tc)
