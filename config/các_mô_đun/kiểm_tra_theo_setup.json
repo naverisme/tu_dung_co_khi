@@ -1,0 +1,61 @@
+{
+  "schema_version": "setup_inspection_policy.v1",
+  "policy_status": "EXPERIMENTAL_NOT_CALIBRATED",
+  "alignment": {"method": "ECC_EUCLIDEAN_ADAPTIVE", "adaptive": {
+    "stage_iterations": 5, "maximum_iterations": 30, "epsilon": 0.00001,
+    "maximum_elapsed_ms": 1800.0, "maximum_stable_corner_shift_px": 0.5,
+    "minimum_support_pixels": 256, "minimum_gray_std": 2.0,
+    "minimum_supported_regions": 2, "minimum_valid_support_fraction": 0.98,
+    "minimum_support_spread_fraction": 0.12
+  }},
+  "background": {"lab8_threshold_floor": 45.0, "noise_multiplier": 3.0},
+  "illumination": {
+    "minimum_gain": 0.65, "maximum_gain": 1.60,
+    "maximum_l_offset": 40.0, "maximum_chroma_shift": 20.0,
+    "minimum_fit_support": 0.60, "minimum_l_range": 10.0,
+    "ring_width_fraction": 0.06, "minimum_ring_pixels": 100,
+    "minimum_local_ncc": 0.80, "minimum_local_supported_patches": 2,
+    "maximum_local_translation_fraction": 0.03,
+    "local_delta_limit": 25.0, "maximum_local_bad_fraction": 0.20,
+    "maximum_white_fraction": 0.15, "maximum_black_fraction": 0.25
+  },
+  "evidence": {"edge_width_fraction": 0.04, "edge_dominance_fraction": 0.80},
+  "quality": {
+    "minimum_ecc": 0.90,
+    "maximum_background_delta_p90": 20.0,
+    "minimum_sharpness_ratio": 0.75,
+    "minimum_edge_retention_ratio": 0.85,
+    "focus_warning_edge_retention_ratio": 0.95,
+    "maximum_lab_shift": 20.0,
+    "maximum_invalid_pocket_fraction": 0.005,
+    "maximum_translation_over_image": 0.03,
+    "maximum_alignment_rotation_degrees": 3.0
+  },
+  "pocket": {
+    "width_tolerance": 0.10,
+    "height_tolerance": 0.10,
+    "center_tolerance": 0.05,
+    "maximum_angle_degrees": 5.0,
+    "minimum_axis_stability": 1.5,
+    "maximum_outside_increase": 0.05,
+    "minimum_core_area_ratio": 0.55,
+    "maximum_core_area_ratio": 1.60,
+    "maximum_saturation_increase": 0.03,
+    "empty_coverage_max": 0.01,
+    "minimum_assignment_fraction": 0.05,
+    "ambiguous_overlap_fraction": 0.15
+  },
+  "decision": {
+    "span_uncertainty": 0.02, "position_uncertainty": 0.01,
+    "outside_uncertainty": 0.01, "angle_uncertainty_degrees": 1.0,
+    "profile_distance_limit": 0.25, "profile_uncertainty": 0.05
+  },
+  "calibration": {"status": "UNMEASURED", "uncertainty_source": "EXPERIMENTAL_GUARD_BANDS_NOT_CONFIDENCE_INTERVALS"},
+  "pocket_requirements": {},
+  "pocket_overrides": {},
+  "notes": [
+    "All numerical limits are demonstration settings, not inferred production tolerances.",
+    "Store a separate object reference for every pocket/tool type in a setup.",
+    "One empty frame and one occupied frame cannot establish real repeatability."
+  ]
+}

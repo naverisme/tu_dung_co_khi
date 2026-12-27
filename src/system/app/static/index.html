@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Core Observatory · Smart Vision</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">SMART VISION CAROUSEL</p>
+        <h1>Core Observatory</h1>
+        <p class="intro">Quan sát bằng chứng và phán quyết của lõi kiểm định. Giao diện này không chỉnh ngưỡng, không cấu hình khay và không gửi lệnh vận hành.</p>
+      </div>
+      <div class="header-actions"><a class="connection-state setup-link" href="/vision-setup">Setup ảnh trực quan ↗</a><div id="connectionState" class="connection-state" aria-live="polite">Sẵn sàng kiểm định</div></div>
+    </header>
+
+    <section class="panel controls" aria-labelledby="runTitle">
+      <div class="panel-heading">
+          <div><p class="section-index">01</p><h2 id="runTitle">Chọn dữ liệu kiểm định</h2></div>
+          <p>Chọn khay gốc và một ảnh thực tế. Không dùng dữ liệu giả lập hay kịch bản mẫu.</p>
+      </div>
+      <div class="control-grid">
+        <label class="field"><span>Khay gốc để đối chiếu</span>
+          <select id="traySelect" disabled aria-describedby="trayProfile"></select>
+          <small id="trayProfile">Đang tải profile khay…</small>
+        </label>
+        <label class="field file-field"><span>Ảnh baseline khay trống</span>
+          <span class="file-picker">Chọn ảnh baseline<input id="referenceImageInput" type="file" accept="image/*"></span>
+          <small id="referenceFileName">Bắt buộc: ảnh khay trống, cùng camera và cùng độ phân giải.</small>
+        </label>
+        <label class="field file-field"><span>Ảnh kiểm định hiện tại</span>
+          <span class="file-picker">Chọn ảnh kiểm định<input id="imageInput" type="file" accept="image/*"></span>
+          <small id="fileName">Bắt buộc: ảnh cần đánh giá.</small>
+        </label>
+        <button id="runButton" class="primary-action" type="button" disabled>Chạy kiểm định lõi</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="pocketTitle">
+      <div class="panel-heading"><div><p class="section-index">01B</p><h2 id="pocketTitle">Tách đáy hốc và viền trong</h2></div><p>Tách màu đáy hốc, lấy contour biên làm viền trong để kiểm tra vị trí. Có thể vẽ đè khi ảnh có lỗi.</p></div>
+      <div class="control-grid pocket-controls">
+        <label class="field"><span>Số hốc mong đợi</span><input id="slotCountInput" type="number" min="1" max="48" value="6"></label>
+        <button id="detectSlotsButton" class="secondary-action" type="button" disabled>Tách viền từ màu</button>
+        <p id="slotDetectionStatus" class="detection-status">Chọn baseline để tách đáy hốc và lấy viền trong tự động.</p>
+      </div>
+      <div id="slotDetectionList" class="slot-detection-list" hidden></div>
+      <div id="rimEditor" class="rim-editor" hidden>
+        <p><strong>Cam:</strong> đáy hốc phát hiện từ màu. <strong>Xanh lá:</strong> viền trong tự động hoặc viền bạn vẽ đè. <strong>Xanh dương:</strong> vùng đặt an toàn được lõi co vào từ viền.</p>
+        <canvas id="rimCanvas" aria-label="Ảnh baseline để vẽ viền hốc"></canvas>
+        <div class="rim-actions"><button id="finishRimButton" class="secondary-action" type="button">Chốt viền đang vẽ</button><button id="undoRimPointButton" class="secondary-action" type="button">Bỏ điểm cuối</button><button id="clearRimsButton" class="secondary-action" type="button">Xóa viền</button><span id="rimStatus">Chưa có viền cơ khí.</span></div>
+      </div>
+    </section>
+
+    <section id="emptyState" class="empty-state" aria-live="polite">Chưa có kết quả. Chọn ảnh và chạy kiểm định để xem chuỗi bằng chứng.</section>
+
+    <div id="resultContent" hidden>
+      <section class="summary-grid" aria-live="polite">
+        <article class="summary-card"><span>Phán quyết lõi</span><strong id="verdictValue">--</strong><p id="statusMessage">--</p></article>
+        <article class="summary-card"><span>Trạng thái kiểm định</span><strong id="severityValue">--</strong><p id="runMetadata">--</p></article>
+        <article class="summary-card"><span>Chỉ số khay</span><strong id="quantityValue">--</strong><p id="quantityDetail">--</p></article>
+        <article class="summary-card"><span>Điều kiện quay do lõi báo cáo</span><strong id="rotationValue">--</strong><p id="rotationDetail">Đây là kết quả lõi, không phải xác nhận PLC trực tiếp.</p></article>
+      </section>
+
+      <section class="panel" aria-labelledby="evidenceTitle">
+        <div class="panel-heading"><div><p class="section-index">02</p><h2 id="evidenceTitle">Ảnh bằng chứng</h2></div><p>So sánh ảnh khay nắn phẳng với overlay viền hốc và vật thể.</p></div>
+        <ol class="pipeline-legend" aria-label="Chuỗi xử lý ảnh">
+          <li>Ảnh gốc</li><li>Nắn phẳng</li><li>Tách hốc</li><li>Tách vật</li><li>So viền</li>
+        </ol>
+        <p id="referenceComparisonNotice" class="comparison-notice" hidden></p>
+        <div class="evidence-grid">
+          <figure><img id="rawImage" alt="Ảnh gốc với bốn điểm định vị khay"><figcaption>01 · Ảnh gốc và bốn điểm định vị</figcaption></figure>
+          <figure><img id="referenceImage" alt="Ảnh baseline khay trống sau khi nắn phẳng"><figcaption>Baseline · Khay trống nắn phẳng</figcaption></figure>
+          <figure><img id="rectifiedImage" alt="Ảnh khay sau khi nắn phẳng"><figcaption>Ảnh nắn phẳng</figcaption></figure>
+          <figure><img id="contourImage" alt="Overlay viền trong hốc và viền vật thể"><figcaption>Viền trong xanh lá · vùng an toàn xanh dương · viền vật đỏ</figcaption></figure>
+          <figure><img id="cavityMaskImage" alt="Mặt nạ vùng hốc"><figcaption>Mặt nạ hốc</figcaption></figure>
+          <figure><img id="toolMaskImage" alt="Mặt nạ vật thể"><figcaption>Mặt nạ vật thể</figcaption></figure>
+          <figure><img id="differenceMaskImage" alt="Mask vật thể suy ra từ chênh lệch baseline"><figcaption>Mask vật từ baseline sau lọc nhiễu</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="slotsTitle">
+        <div class="panel-heading"><div><p class="section-index">03</p><h2 id="slotsTitle">Phán quyết từng hốc</h2></div><p>Một hốc chỉ đạt khi vị trí và nhận dạng đều có bằng chứng hợp lệ.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Hốc</th><th>Trạng thái</th><th>SKU kỳ vọng</th><th>SKU nhận diện</th><th>Vị trí</th><th>Độ tràn / góc</th><th>Nhận dạng</th><th>Lý do</th></tr></thead><tbody id="slotsBody"></tbody></table></div>
+      </section>
+
+      <section class="panel" aria-labelledby="forensicsTitle">
+        <div class="panel-heading"><div><p class="section-index">04</p><h2 id="forensicsTitle">Sự kiện cần truy vết</h2></div><p id="forensicsCount">--</p></div>
+        <div id="forensicsList" class="forensics-list"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/static/js/app.js?v=4.5.0"></script>
+</body>
+</html>

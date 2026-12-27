@@ -1,0 +1,5 @@
+{
+  "module": "trích_xuất_hình_học",
+  "đầu_ra": ["diện_tích", "tâm", "góc", "dài", "rộng", "độ_hở"],
+  "đơn_vị_mặc_định": "pixel"
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "image_220_hammer_baseline",
+  "image_path": "data/images_data/image_220.png",
+  "tray_id": "khay_bua",
+  "purpose": "Visual foreground test fixture only; not representative of the flat production tray",
+  "object_type_for_this_test": "hammer",
+  "ghi_chú_quan_sát": [
+    {
+      "vùng_quan_sát": 1,
+      "reference_state": "EMPTY_CAVITY",
+      "note": "Hốc trái không có búa; dùng để quan sát mask hốc trống trong ảnh thử nghiệm."
+    },
+    {
+      "vùng_quan_sát": 2,
+      "reference_state": "OCCUPIED",
+      "object_type": "hammer",
+      "note": "Vùng có búa; chỉ là mẫu có vật, không phải baseline khay trống thực tế."
+    },
+    {
+      "vùng_quan_sát": 3,
+      "reference_state": "OCCUPIED",
+      "object_type": "hammer",
+      "note": "Vùng có búa; cùng loại với vùng 2 trong riêng case thử nghiệm này."
+    }
+  ],
+  "production_setup_rule": {
+    "empty_baseline": "Chụp và lưu nhiều ảnh toàn bộ khay có hốc nhưng không có vật sau khi hiệu chuẩn.",
+    "occupied_reference": "Chụp một hay nhiều ảnh vật đúng trong từng hốc sau khi đã có empty baseline.",
+    "mixed_types": "Khay sản xuất có thể chứa nhiều loại vật; hệ thống không giả định lưới hoặc rãnh chia frame."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "frame_id": "FR_04",
+  "shelf_level": 4,
+  "frame_name": "Tầng 04: Cụm Đôi Đa Khay (Khay Cờ Lê Trái + Khay Tua Vít Phải)",
+  "layout_mode": "MULTI_TRAY",
+  "aruco_marker_id": 4,
+  "tray_partitions": [
+    {
+      "position_name": "KHAY TRÁI (01)",
+      "position_index": 1,
+      "relative_bounds": [0.0, 0.0, 0.49, 1.0],
+      "default_tray_id": "khay_co_le_8_19mm"
+    },
+    {
+      "position_name": "KHAY PHẢI (02)",
+      "position_index": 2,
+      "relative_bounds": [0.51, 0.0, 0.49, 1.0],
+      "default_tray_id": "khay_tua_vit_wera"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches and environments
+.pytest_cache/
+.venv/
+env/
+venv/
+ENV/
+
+# Database and runtime state (Chống commit dữ liệu runtime theo AGENTS.md)
+data/custody.db
+data/custody.db-wal
+data/custody.db-shm
+data/evidence/
+data/uploads/
+data/images_data/
+data/calibrations.json
+runtime_data/
+.archive/
+
+# Scratch and temporary directories
+scratch_crops/
+temp/
+tmp/
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+{
+  "frame_id": "FR_03",
+  "shelf_level": 3,
+  "frame_name": "Tầng 03: Khung Bộ Búa Cơ Khí & Gõ Xỉ",
+  "layout_mode": "SINGLE_TRAY",
+  "aruco_marker_id": 3,
+  "tray_partitions": [
+    {
+      "position_name": "KHAY TOÀN PHẦN",
+      "position_index": 1,
+      "relative_bounds": [0.0, 0.0, 1.0, 1.0],
+      "default_tray_id": "khay_bua"
+    }
+  ]
+}

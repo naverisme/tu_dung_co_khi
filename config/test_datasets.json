@@ -1,0 +1,555 @@
+{
+  "datasets": [
+    {
+      "id": "Khay Cờ Lê",
+      "tray_id": "khay_co_le_8_19mm",
+      "name": "Khay 01 - Cờ Lê Miệng Vòng 8-19mm",
+      "is_builtin": true,
+      "expected_slots": 6,
+      "foam_color": "neon_blue",
+      "tolerance_mm": 5.0,
+      "threshold_pct": 15.0,
+      "min_anomaly_px": 3800,
+      "corners": null,
+      "description": "Bộ ảnh kiểm thử thực tế 6 cờ lê cơ khí góc xiên 60° buồng tủ",
+      "samples": [
+        {
+          "id": "01_all_occupied",
+          "title": "01. Đầy Đủ 100% Cờ Lê",
+          "filename": "01_all_occupied.jpg",
+          "url": "/data/photorealistic_test_suite/01_all_occupied.jpg",
+          "expected_verdict": "PASS",
+          "description": "Tất cả cờ lê xếp đúng vị trí, khít rãnh, che kín màu khuôn đáy."
+        },
+        {
+          "id": "02_one_borrowed",
+          "title": "02. Mượn 1 Cờ Lê 14mm",
+          "filename": "02_one_borrowed.jpg",
+          "url": "/data/photorealistic_test_suite/02_one_borrowed.jpg",
+          "expected_verdict": "PASS",
+          "description": "Cờ lê 14mm ở giữa được mượn ra ngoài, rãnh khuôn trống lộ bóng Neon Cyan."
+        },
+        {
+          "id": "03_size_mismatch",
+          "title": "03. Nhầm Cỡ 12cm Vào 14cm",
+          "filename": "03_size_mismatch_12_in_14.jpg",
+          "url": "/data/photorealistic_test_suite/03_size_mismatch_12_in_14.jpg",
+          "expected_verdict": "FAIL",
+          "description": "Cờ lê 12cm ngắn hơn rãnh 14cm, lộ mảng xốp Neon ~35% ở đuôi."
+        },
+        {
+          "id": "04_skewed_misaligned",
+          "title": "04. Đặt Lệch / Kênh Xốp",
+          "filename": "04_skewed_misaligned.jpg",
+          "url": "/data/photorealistic_test_suite/04_skewed_misaligned.jpg",
+          "expected_verdict": "FAIL",
+          "description": "Cờ lê bị đặt chéo kênh lên bề mặt xốp đen ngoài rãnh."
+        },
+        {
+          "id": "05_foreign_debris",
+          "title": "05. Dị Vật Bu Lông FOD",
+          "filename": "05_foreign_object_debris.jpg",
+          "url": "/data/photorealistic_test_suite/05_foreign_object_debris.jpg",
+          "expected_verdict": "FAIL",
+          "description": "Bu lông và đai ốc kim loại rơi vãi trên bề mặt xốp."
+        },
+        {
+          "id": "06_all_empty",
+          "title": "06. Khay Trống Hoàn Toàn",
+          "filename": "06_all_empty.jpg",
+          "url": "/data/photorealistic_test_suite/06_all_empty.jpg",
+          "expected_verdict": "PASS",
+          "description": "Toàn bộ cờ lê đã được lấy ra phục vụ sửa chữa."
+        }
+      ]
+    },
+    {
+      "id": "Khay 7 - Active",
+      "tray_id": "khay_tua_vit_wera",
+      "name": "Khay 07 - Tua Vít Wera Kraftform",
+      "is_builtin": true,
+      "expected_slots": 3,
+      "foam_color": "neon_blue",
+      "tolerance_mm": 6.0,
+      "threshold_pct": 12.0,
+      "min_anomaly_px": 2800,
+      "corners": [
+        [
+          174,
+          331
+        ],
+        [
+          607,
+          244
+        ],
+        [
+          858,
+          326
+        ],
+        [
+          215,
+          558
+        ]
+      ],
+      "description": "Bộ ảnh chụp thực tế khay tầng 7 tua vít cơ khí góc nhìn buồng tủ",
+      "samples": [
+        {
+          "id": "07_tray7_screwdrivers_occupied",
+          "title": "07. Khay 7 (3 Tua Vít Đủ)",
+          "filename": "07_tray7_screwdrivers_occupied.jpg",
+          "url": "/data/photorealistic_test_suite/07_tray7_screwdrivers_occupied.jpg",
+          "expected_verdict": "PASS",
+          "description": "3 tua vít cơ khí Wera đặt vừa khít đúng rãnh, che phủ an toàn."
+        },
+        {
+          "id": "08_tray7_screwdriver_empty_pocket",
+          "title": "08. Khay 7 (Mượn Tua Vít)",
+          "filename": "08_tray7_screwdriver_empty_pocket.jpg",
+          "url": "/data/photorealistic_test_suite/08_tray7_screwdriver_empty_pocket.jpg",
+          "expected_verdict": "PASS",
+          "description": "Rãnh tua vít trống hoàn toàn, lộ hình bóng xốp Neon Cyan."
+        },
+        {
+          "id": "09_tray7_wrench_empty_pocket",
+          "title": "09. Khay 7 (Mượn Cờ Lê)",
+          "filename": "09_tray7_wrench_empty_pocket.jpg",
+          "url": "/data/photorealistic_test_suite/09_tray7_wrench_empty_pocket.jpg",
+          "expected_verdict": "PASS",
+          "description": "Rãnh cờ lê trống hoàn toàn, lộ hình bóng xốp Neon Cyan."
+        },
+        {
+          "id": "10_tray7_single_screwdriver_slot",
+          "title": "10. Khay 7 (1 Tua Vít Vào Rãnh)",
+          "filename": "10_tray7_single_screwdriver_slot.jpg",
+          "url": "/data/photorealistic_test_suite/10_tray7_single_screwdriver_slot.jpg",
+          "expected_verdict": "PASS",
+          "description": "1 tua vít đơn đặt vừa khít trong rãnh phay chuyên dụng."
+        },
+        {
+          "id": "11_tray7_screwdrivers_cyan_relief",
+          "title": "11. Khay 7 (3 Tua Vít Khe Thoát)",
+          "filename": "11_tray7_screwdrivers_cyan_relief.jpg",
+          "url": "/data/photorealistic_test_suite/11_tray7_screwdrivers_cyan_relief.jpg",
+          "expected_verdict": "PASS",
+          "description": "3 tua vít đặt đúng rãnh, để lộ các khe móc ngón tay chuẩn Poka-Yoke."
+        }
+      ]
+    },
+    {
+      "id": "Khay_bua",
+      "tray_id": "khay_bua",
+      "name": "Khay_bua",
+      "is_builtin": false,
+      "expected_slots": 3,
+      "foam_color": "neon_blue",
+      "tolerance_mm": 5.0,
+      "threshold_pct": 15.0,
+      "min_anomaly_px": 3800,
+      "corners": [
+        [
+          224,
+          393
+        ],
+        [
+          826,
+          277
+        ],
+        [
+          1173,
+          414
+        ],
+        [
+          294,
+          725
+        ]
+      ],
+      "description": "Tệp kiểm thử của khay khay_bua (7 ảnh)",
+      "samples": [
+        {
+          "id": "Khay_bua_image_180",
+          "title": "image_180.png",
+          "filename": "image_180.png",
+          "url": "/data/test_datasets/Khay_bua/image_180.png",
+          "description": "Ảnh kiểm thử thực tế image_180.png"
+        },
+        {
+          "id": "Khay_bua_image_181",
+          "title": "image_181.png",
+          "filename": "image_181.png",
+          "url": "/data/test_datasets/Khay_bua/image_181.png",
+          "description": "Ảnh kiểm thử thực tế image_181.png"
+        },
+        {
+          "id": "Khay_bua_image_182",
+          "title": "image_182.png",
+          "filename": "image_182.png",
+          "url": "/data/test_datasets/Khay_bua/image_182.png",
+          "description": "Ảnh kiểm thử thực tế image_182.png"
+        },
+        {
+          "id": "Khay_bua_image_183",
+          "title": "image_183.png",
+          "filename": "image_183.png",
+          "url": "/data/test_datasets/Khay_bua/image_183.png",
+          "description": "Ảnh kiểm thử thực tế image_183.png"
+        },
+        {
+          "id": "Khay_bua_image_199",
+          "title": "image_199.png",
+          "filename": "image_199.png",
+          "url": "/data/test_datasets/Khay_bua/image_199.png",
+          "description": "Ảnh kiểm thử thực tế image_199.png"
+        },
+        {
+          "id": "Khay_bua_image_200",
+          "title": "image_200.png",
+          "filename": "image_200.png",
+          "url": "/data/test_datasets/Khay_bua/image_200.png",
+          "description": "Ảnh kiểm thử thực tế image_200.png"
+        },
+        {
+          "id": "Khay_bua_image_201",
+          "title": "image_201.png",
+          "filename": "image_201.png",
+          "url": "/data/test_datasets/Khay_bua/image_201.png",
+          "description": "Ảnh kiểm thử thực tế image_201.png"
+        }
+      ]
+    },
+    {
+      "id": "Khay_bua_1",
+      "tray_id": "Khay_bua_1",
+      "name": "Khay_bua_1",
+      "is_builtin": false,
+      "expected_slots": 3,
+      "foam_color": "neon_blue",
+      "tolerance_mm": 5.0,
+      "threshold_pct": 15.0,
+      "min_anomaly_px": 3800,
+      "corners": null,
+      "description": "Tệp kiểm thử của khay Khay_bua_1 (5 ảnh)",
+      "samples": [
+        {
+          "id": "Khay_bua_1_image_217",
+          "title": "image_217.png",
+          "filename": "image_217.png",
+          "url": "/data/test_datasets/Khay_bua_1/image_217.png",
+          "description": "Ảnh kiểm thử thực tế image_217.png"
+        },
+        {
+          "id": "Khay_bua_1_image_218",
+          "title": "image_218.png",
+          "filename": "image_218.png",
+          "url": "/data/test_datasets/Khay_bua_1/image_218.png",
+          "description": "Ảnh kiểm thử thực tế image_218.png"
+        },
+        {
+          "id": "Khay_bua_1_image_219",
+          "title": "image_219.png",
+          "filename": "image_219.png",
+          "url": "/data/test_datasets/Khay_bua_1/image_219.png",
+          "description": "Ảnh kiểm thử thực tế image_219.png"
+        },
+        {
+          "id": "Khay_bua_1_image_220",
+          "title": "image_220.png",
+          "filename": "image_220.png",
+          "url": "/data/test_datasets/Khay_bua_1/image_220.png",
+          "description": "Ảnh kiểm thử thực tế image_220.png"
+        },
+        {
+          "id": "Khay_bua_1_image_221",
+          "title": "image_221.png",
+          "filename": "image_221.png",
+          "url": "/data/test_datasets/Khay_bua_1/image_221.png",
+          "description": "Ảnh kiểm thử thực tế image_221.png"
+        }
+      ]
+    },
+    {
+      "id": "Khaybua",
+      "tray_id": "Khaybua",
+      "name": "Khaybua",
+      "is_builtin": false,
+      "expected_slots": 3,
+      "foam_color": "neon_blue",
+      "tolerance_mm": 5.0,
+      "threshold_pct": 15.0,
+      "min_anomaly_px": 3800,
+      "corners": null,
+      "description": "Tệp kiểm thử của khay Khaybua (8 ảnh)",
+      "samples": [
+        {
+          "id": "Khaybua_image_180",
+          "title": "image_180.png",
+          "filename": "image_180.png",
+          "url": "/data/test_datasets/Khaybua/image_180.png",
+          "description": "Ảnh kiểm thử thực tế image_180.png"
+        },
+        {
+          "id": "Khaybua_image_181",
+          "title": "image_181.png",
+          "filename": "image_181.png",
+          "url": "/data/test_datasets/Khaybua/image_181.png",
+          "description": "Ảnh kiểm thử thực tế image_181.png"
+        },
+        {
+          "id": "Khaybua_image_182",
+          "title": "image_182.png",
+          "filename": "image_182.png",
+          "url": "/data/test_datasets/Khaybua/image_182.png",
+          "description": "Ảnh kiểm thử thực tế image_182.png"
+        },
+        {
+          "id": "Khaybua_image_183",
+          "title": "image_183.png",
+          "filename": "image_183.png",
+          "url": "/data/test_datasets/Khaybua/image_183.png",
+          "description": "Ảnh kiểm thử thực tế image_183.png"
+        },
+        {
+          "id": "Khaybua_image_218",
+          "title": "image_218.png",
+          "filename": "image_218.png",
+          "url": "/data/test_datasets/Khaybua/image_218.png",
+          "description": "Ảnh kiểm thử thực tế image_218.png"
+        },
+        {
+          "id": "Khaybua_image_219",
+          "title": "image_219.png",
+          "filename": "image_219.png",
+          "url": "/data/test_datasets/Khaybua/image_219.png",
+          "description": "Ảnh kiểm thử thực tế image_219.png"
+        },
+        {
+          "id": "Khaybua_image_220",
+          "title": "image_220.png",
+          "filename": "image_220.png",
+          "url": "/data/test_datasets/Khaybua/image_220.png",
+          "description": "Ảnh kiểm thử thực tế image_220.png"
+        },
+        {
+          "id": "Khaybua_image_221",
+          "title": "image_221.png",
+          "filename": "image_221.png",
+          "url": "/data/test_datasets/Khaybua/image_221.png",
+          "description": "Ảnh kiểm thử thực tế image_221.png"
+        }
+      ]
+    },
+    {
+      "id": "Khay_Test_Thuc_Te",
+      "tray_id": "khay_bua",
+      "name": "Khay_Test_Thuc_Te",
+      "is_builtin": false,
+      "expected_slots": 3,
+      "foam_color": "neon_blue",
+      "tolerance_mm": 5.0,
+      "threshold_pct": 15.0,
+      "min_anomaly_px": 3800,
+      "corners": [
+        [
+          224,
+          393
+        ],
+        [
+          826,
+          277
+        ],
+        [
+          1173,
+          414
+        ],
+        [
+          294,
+          725
+        ]
+      ],
+      "description": "Tệp kiểm thử của khay khay_bua (26 ảnh)",
+      "samples": [
+        {
+          "id": "Khay_Test_Thuc_Te_image_170",
+          "title": "image_170.png",
+          "filename": "image_170.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_170.png",
+          "description": "Ảnh kiểm thử thực tế image_170.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_171",
+          "title": "image_171.png",
+          "filename": "image_171.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_171.png",
+          "description": "Ảnh kiểm thử thực tế image_171.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_172",
+          "title": "image_172.png",
+          "filename": "image_172.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_172.png",
+          "description": "Ảnh kiểm thử thực tế image_172.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_173",
+          "title": "image_173.png",
+          "filename": "image_173.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_173.png",
+          "description": "Ảnh kiểm thử thực tế image_173.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_174",
+          "title": "image_174.png",
+          "filename": "image_174.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_174.png",
+          "description": "Ảnh kiểm thử thực tế image_174.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_175",
+          "title": "image_175.png",
+          "filename": "image_175.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_175.png",
+          "description": "Ảnh kiểm thử thực tế image_175.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_176",
+          "title": "image_176.png",
+          "filename": "image_176.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_176.png",
+          "description": "Ảnh kiểm thử thực tế image_176.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_177",
+          "title": "image_177.png",
+          "filename": "image_177.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_177.png",
+          "description": "Ảnh kiểm thử thực tế image_177.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_178",
+          "title": "image_178.png",
+          "filename": "image_178.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_178.png",
+          "description": "Ảnh kiểm thử thực tế image_178.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_179",
+          "title": "image_179.png",
+          "filename": "image_179.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_179.png",
+          "description": "Ảnh kiểm thử thực tế image_179.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_180",
+          "title": "image_180.png",
+          "filename": "image_180.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_180.png",
+          "description": "Ảnh kiểm thử thực tế image_180.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_181",
+          "title": "image_181.png",
+          "filename": "image_181.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_181.png",
+          "description": "Ảnh kiểm thử thực tế image_181.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_182",
+          "title": "image_182.png",
+          "filename": "image_182.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_182.png",
+          "description": "Ảnh kiểm thử thực tế image_182.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_183",
+          "title": "image_183.png",
+          "filename": "image_183.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_183.png",
+          "description": "Ảnh kiểm thử thực tế image_183.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_184",
+          "title": "image_184.png",
+          "filename": "image_184.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_184.png",
+          "description": "Ảnh kiểm thử thực tế image_184.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_185",
+          "title": "image_185.png",
+          "filename": "image_185.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_185.png",
+          "description": "Ảnh kiểm thử thực tế image_185.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_186",
+          "title": "image_186.png",
+          "filename": "image_186.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_186.png",
+          "description": "Ảnh kiểm thử thực tế image_186.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_187",
+          "title": "image_187.png",
+          "filename": "image_187.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_187.png",
+          "description": "Ảnh kiểm thử thực tế image_187.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_188",
+          "title": "image_188.png",
+          "filename": "image_188.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_188.png",
+          "description": "Ảnh kiểm thử thực tế image_188.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_189",
+          "title": "image_189.png",
+          "filename": "image_189.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_189.png",
+          "description": "Ảnh kiểm thử thực tế image_189.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_195",
+          "title": "image_195.png",
+          "filename": "image_195.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_195.png",
+          "description": "Ảnh kiểm thử thực tế image_195.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_196",
+          "title": "image_196.png",
+          "filename": "image_196.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_196.png",
+          "description": "Ảnh kiểm thử thực tế image_196.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_197",
+          "title": "image_197.png",
+          "filename": "image_197.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_197.png",
+          "description": "Ảnh kiểm thử thực tế image_197.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_198",
+          "title": "image_198.png",
+          "filename": "image_198.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_198.png",
+          "description": "Ảnh kiểm thử thực tế image_198.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_222",
+          "title": "image_222.png",
+          "filename": "image_222.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_222.png",
+          "description": "Ảnh kiểm thử thực tế image_222.png"
+        },
+        {
+          "id": "Khay_Test_Thuc_Te_image_223",
+          "title": "image_223.png",
+          "filename": "image_223.png",
+          "url": "/data/test_datasets/Khay_Test_Thuc_Te/image_223.png",
+          "description": "Ảnh kiểm thử thực tế image_223.png"
+        }
+      ]
+    }
+  ]
+}

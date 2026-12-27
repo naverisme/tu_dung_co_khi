@@ -1,0 +1,6 @@
+{
+  "module": "xác_định_vùng_quan_tâm",
+  "nguồn_roi": "suy_ra_từ_frame_đã_nắn",
+  "không_dùng_polygon_cố_định": true,
+  "loại_trừ": "suy_ra_từ_biên_và_cấu_trúc_nhìn_thấy"
+}

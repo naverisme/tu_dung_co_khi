@@ -1,0 +1,21 @@
+{
+  "schema_version": "vision_runtime.v1",
+  "algorithm_revision": "profile_core_2026_10_10_sw5",
+  "cache": {"max_profiles": 4, "max_bytes": 536870912},
+  "processing": {"backend": "thread", "workers": 1, "max_pending": 2, "deadline_seconds": 30.0,
+    "max_work_bytes": 1073741824, "estimated_bytes_per_raw_pixel": 32, "estimated_bytes_per_rectified_pixel": 128},
+  "observation": {"max_records": 32, "max_record_bytes": 33554432, "max_input_bytes": 134217728},
+  "diagnostics": {"workers": 1, "max_pending": 2, "max_retained_bytes": 402653184, "png_compression": 1},
+  "input": {"max_upload_bytes": 52428800, "max_decoded_pixels": 20000000},
+  "localization": {"method": "SIFT"},
+  "cameras": {},
+  "ai_shadow": {"enabled": false, "model": null, "workers": 1, "max_pending": 2, "max_retained_bytes": 402653184, "deadline_seconds": 2.0, "roi_padding_fraction": 0.15},
+  "evidence": {"max_run_bytes": 10737418240, "max_inspection_bytes": 536870912, "retention_days": 30},
+  "notes": [
+    "Runtime budgets are engineering limits, not measured production latency guarantees.",
+    "Work memory admission is a conservative estimate; persistent caches/debug and native allocator RSS are separate.",
+    "A thread deadline discards late results; it cannot terminate native OpenCV code.",
+    "No automatic deletion of existing evidence; retention is explicitly planned and approved.",
+    "Experimental core results never authorize PLC motion."
+  ]
+}

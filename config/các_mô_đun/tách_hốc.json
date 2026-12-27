@@ -1,0 +1,7 @@
+{
+  "module": "tách_hốc",
+  "đầu_vào_bắt_buộc": ["ảnh_khay_trống_đã_duyệt", "analysis_roi_mask"],
+  "đầu_ra": ["cavity_mask", "pocket_contours", "uncertain_mask"],
+  "không_dùng_slot_hoặc_polygon_cố_định": true,
+  "không_giả_định_rãnh_phân_cách_frame": true
+}

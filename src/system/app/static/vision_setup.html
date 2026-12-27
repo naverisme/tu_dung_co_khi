@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quan sát</title>
+  <link rel="stylesheet" href="/static/vision_setup.css?v=20261010-observation-sw2">
+  <link rel="stylesheet" href="/static/vision_setup_extra.css?v=20261010-runtime-sw4">
+</head>
+<body>
+  <header class="topbar">
+    <nav><a href="#setup-inputs">Setup</a><a href="#saved-profiles-section">Profile</a><a href="#inspection-section">Kiểm tra</a><a href="#inspection-results-section">Lõi</a></nav>
+    <span class="badge">THỬ NGHIỆM · CHƯA HIỆU CHUẨN · KHÔNG CẤP QUYỀN PLC</span>
+  </header>
+  <main>
+    <details id="setup-workspace" open><summary>Setup mới</summary>
+    <section class="card" id="setup-inputs">
+      <div class="section-heading"><span class="step">1</span><div><h2>Ảnh setup</h2></div></div>
+      <label class="setup-id">ID khay <input id="setup-id" type="text" placeholder="Ví dụ: khay_bua_01" maxlength="80"></label>
+      <div class="source-grid">
+        <article class="image-card"><div class="image-title"><h3>Ảnh khay trống</h3><label class="file-button">Chọn ảnh<input id="empty-file" type="file" accept="image/*"></label></div><div class="corner-toolbar"><label>Phóng ảnh <select id="empty-zoom" class="corner-zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label><label>Điểm <select id="empty-corner-edit" class="corner-edit"><option value="next">Thêm lần lượt</option><option value="0">Chỉnh TL</option><option value="1">Chỉnh TR</option><option value="2">Chỉnh BR</option><option value="3">Chỉnh BL</option></select></label></div><div class="corner-viewport"><canvas id="empty-source" class="image-canvas corner-canvas" tabindex="0"></canvas></div><div class="canvas-help" id="empty-corners-help">Chưa chọn ảnh.</div><button class="button secondary" id="empty-reset" type="button">Xóa 4 điểm đã chọn</button></article>
+        <article class="image-card"><div class="image-title"><h3>Ảnh đầy đủ vật</h3><label class="file-button">Chọn ảnh<input id="occupied-file" type="file" accept="image/*"></label></div><div class="corner-toolbar"><label>Phóng ảnh <select id="occupied-zoom" class="corner-zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label><label>Điểm <select id="occupied-corner-edit" class="corner-edit"><option value="next">Thêm lần lượt</option><option value="0">Chỉnh TL</option><option value="1">Chỉnh TR</option><option value="2">Chỉnh BR</option><option value="3">Chỉnh BL</option></select></label></div><div class="corner-viewport"><canvas id="occupied-source" class="image-canvas corner-canvas" tabindex="0"></canvas></div><div class="canvas-help" id="occupied-corners-help">Bốn điểm sẽ được tự tham chiếu từ ảnh khay trống.</div><button class="button secondary" id="manual-mode" type="button">Chọn 4 điểm ảnh full thủ công</button></article>
+      </div>
+      <div class="actions"><button class="button primary" id="rectify-button" type="button" disabled>Tự tham chiếu 4 điểm & nắn thẳng</button><span class="status" id="setup-status">Chọn ảnh khay trống, ảnh full vật, rồi bấm 4 góc trên ảnh trống.</span></div>
+    </section>
+
+    <section class="card locked" id="pocket-section">
+      <div class="section-heading"><span class="step">2</span><div><h2>ROI & ID hốc</h2></div></div>
+      <div class="pocket-layout">
+        <div class="image-card"><div class="image-title"><h3>Khay trống · hệ tọa độ chuẩn hóa</h3><span class="badge">Bấm ≥ 3 điểm / hốc</span></div><canvas id="pocket-canvas" class="image-canvas"></canvas><div class="canvas-help" id="polygon-help">Hoàn tất bước 1 để xem ảnh nắn thẳng.</div></div>
+        <aside class="pocket-tools"><label>ID hốc<input id="pocket-id" type="text" placeholder="VD: hoc_001" maxlength="64"></label><div class="tool-row"><button class="button primary" id="add-pocket" type="button" disabled>Lưu hốc</button><button class="button secondary" id="undo-point" type="button" disabled>Lùi điểm</button></div><button class="button secondary full" id="remove-pocket" type="button" disabled>Xóa hốc vừa lưu</button><h3>Danh sách hốc</h3><ol id="pocket-list" class="pocket-list"><li class="muted">Chưa có hốc.</li></ol><div class="actions vertical"><button class="button primary" id="run-button" type="button" disabled>Chạy pipeline & tạo ảnh tham chiếu</button><span class="status" id="run-status">Cần đánh dấu ít nhất một hốc.</span></div></aside>
+      </div>
+    </section>
+
+    </details>
+    <section class="card" id="saved-profiles-section">
+      <div class="section-heading"><span class="step">3</span><div><h2>Profile tham chiếu</h2></div></div>
+      <div class="profile-picker"><label for="saved-setup-select">ID khay</label><select id="saved-setup-select"><option value="">Đang tải danh sách khay…</option></select><button class="button secondary" id="load-saved-setup" type="button" disabled>Nạp khay</button><span id="saved-status" class="status"></span></div>
+      <figure id="selected-setup-reference" class="gallery-item selected-profile-preview hidden"><img id="selected-setup-image" alt="Ảnh setup của khay đang chọn"><figcaption id="selected-setup-caption"></figcaption></figure>
+      <details><summary>Dung lượng profile</summary><div id="memory-dashboard" class="memory-dashboard hidden"></div></details>
+    </section>
+
+    <section class="card hidden" id="results-section">
+      <div class="section-heading"><span class="step">4</span><div><h2>Kết quả lõi setup</h2></div></div>
+      <div id="setup-core-summary" class="result-summary"></div>
+      <a id="setup-core-json-link" class="button secondary">Tải JSON lõi setup</a>
+      <span id="setup-aux-status" class="status"></span>
+    </section>
+    <details class="card hidden" id="setup-aux-details"><summary>Bằng chứng & ảnh chi tiết setup</summary>
+      <div id="result-summary" class="result-summary"></div>
+      <a id="json-link" class="button secondary" target="_blank" rel="noopener">Mở báo cáo JSON</a>
+      <div id="image-gallery" class="image-gallery"></div>
+    </details>
+
+    <section class="card hidden" id="inspection-section">
+      <div class="section-heading"><span class="step">5</span><div><h2>Ảnh kiểm tra</h2></div></div>
+      <div class="inspection-layout">
+        <article class="image-card"><div class="image-title"><h3 id="inspection-profile-title">Chưa chọn profile</h3><label class="file-button">Chọn ảnh kiểm tra<input id="inspection-file" type="file" accept="image/*"></label></div><div class="corner-toolbar"><label>Phóng ảnh <select id="inspection-zoom" class="corner-zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label><label>Điểm <select id="inspection-corner-edit" class="corner-edit"><option value="next">Thêm lần lượt</option><option value="0">Chỉnh TL</option><option value="1">Chỉnh TR</option><option value="2">Chỉnh BR</option><option value="3">Chỉnh BL</option></select></label></div><div class="corner-viewport"><canvas id="inspection-source" class="image-canvas corner-canvas" tabindex="0"></canvas></div><div class="canvas-help" id="inspection-corners-help">Chọn profile setup trước.</div><button class="button secondary" id="inspection-manual-mode" type="button" disabled>Chỉnh 4 góc thủ công</button><button class="button secondary" id="inspection-reset" type="button">Xóa điểm</button></article>
+        <aside class="inspect-controls"><label class="diagnostics-choice"><input id="inspection-debug-enabled" type="checkbox" checked> Sinh ảnh chẩn đoán</label><button class="button primary full" id="inspect-button" type="button" disabled>Phân tích</button><span id="inspect-status" class="status">Chưa có ảnh kiểm tra.</span></aside>
+      </div>
+    </section>
+
+    <section class="card hidden" id="inspection-results-section">
+      <div class="section-heading"><span class="step">6</span><div><h2>Kết quả lõi</h2></div></div>
+      <div id="inspection-summary" class="result-summary"></div>
+      <a id="inspection-core-json-link" class="button secondary">Tải JSON lõi</a>
+      <span id="inspection-preview-status" class="status"></span>
+      <div id="inspection-core-gallery" class="image-gallery"></div>
+    </section>
+    <section class="card hidden" id="inspection-aux-section">
+      <div class="section-heading"><div><h2>Tiến trình phụ & toàn yêu cầu</h2></div></div>
+      <div class="aux-status-grid"><span id="inspection-aux-status" class="status"></span><span id="inspection-debug-status" class="status"></span><span id="inspection-ai-status" class="status"></span></div>
+      <a id="inspection-json-link" class="button secondary hidden" target="_blank" rel="noopener">Báo cáo đã lưu</a>
+      <details><summary>Đầu vào, phiên bản & thời gian service</summary><div id="inspection-request-trace" class="memory-dashboard"></div></details>
+      <details><summary>Ảnh chi tiết từng bước</summary><div id="inspection-gallery" class="image-gallery"></div></details>
+    </section>
+    <section class="card">
+      <div class="section-heading"><div><h2>Tài nguyên & độ trễ</h2></div></div>
+      <button id="refresh-runtime-metrics" class="button secondary" type="button">Cập nhật bảng vận hành</button>
+      <div id="runtime-metrics" class="memory-dashboard"></div>
+    </section>
+  </main>
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true"><button id="close-lightbox" aria-label="Đóng">×</button><img id="lightbox-image" alt="Ảnh kết quả phóng lớn"><div id="lightbox-caption"></div></div>
+  <script src="/static/canvas_coordinates.js?v=20261009-corner-zoom"></script>
+  <script src="/static/quan_sat_ket_qua.js?v=20261010-alignment-sw5"></script>
+  <script src="/static/vision_setup.js?v=20261010-runtime-sw5"></script>
+</body>
+</html>

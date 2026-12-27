@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2 Quantity Control &amp; Pi 4 Headless Simulator</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #161d25;
+    --border: #2a3441;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --ok: #2ea043;
+    --warn: #d29922;
+    --err: #f85149;
+    --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+  header { padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--panel); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 16px; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #263040; color: var(--text); }
+  .badge.ok { background: rgba(46,160,67,.2); color: #7ee787; border: 1px solid var(--ok); }
+  .badge.warn { background: rgba(210,153,34,.2); color: #f2cc60; border: 1px solid var(--warn); }
+  .badge.err { background: rgba(248,81,73,.2); color: #ffa198; border: 1px solid var(--err); }
+  .sim-panel { margin: 14px 14px 0 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .sim-controls { display: grid; grid-template-columns: 2fr 1fr 1fr auto auto auto; gap: 10px; align-items: end; }
+  @media (max-width: 1100px) { .sim-controls { grid-template-columns: 1fr; } }
+  .sim-previews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  @media (max-width: 900px) { .sim-previews { grid-template-columns: 1fr; } }
+  .preview-box { background: #0d1117; border: 1px solid var(--border); border-radius: 4px; padding: 8px; text-align: center; }
+  .preview-box img { max-width: 100%; height: auto; border-radius: 3px; display: block; margin: 6px auto 0 auto; }
+  main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 14px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  h2 { margin: 0 0 10px 0; font-size: 14px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { margin: 12px 0 6px 0; font-size: 13px; color: var(--muted); }
+  label { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  label.inline { display: flex; align-items: center; gap: 6px; margin-top: 0; padding-bottom: 7px; color: var(--text); }
+  label.inline input { width: auto; margin: 0; }
+  input, select, textarea, button { width: 100%; margin-top: 4px; padding: 7px 9px; border-radius: 4px; border: 1px solid var(--border); background: #0d1117; color: var(--text); font-family: inherit; }
+  button { cursor: pointer; background: #1f6feb; border-color: #388bfd; font-weight: 600; margin-top: 8px; width: auto; padding: 7px 14px; }
+  button.full { width: 100%; }
+  button.secondary { background: #21262d; border-color: var(--border); }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  th, td { border: 1px solid var(--border); padding: 5px 7px; text-align: left; }
+  th { background: #0d1117; color: var(--muted); }
+  pre { background: #0d1117; border: 1px solid var(--border); border-radius: 4px; padding: 8px; overflow: auto; max-height: 220px; font-size: 12px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>V2 Quantity Control — Physical-First &amp; Pi 4 Headless Simulator</h1>
+  <div>
+    <span id="host-badge" class="badge">Host: ...</span>
+    <span id="plc-live-badge" class="badge warn">PLC ảo: chưa chạy</span>
+    <span id="health-status" class="badge warn">Đang kiểm tra...</span>
+  </div>
+</header>
+
+<div class="sim-panel">
+  <h2>Pi 4 Headless Simulator — Test trực tiếp trên dữ liệu sẵn có (không cần Camera / Màn hình Pi)</h2>
+  <div class="sim-controls">
+    <label>Kịch bản giả lập
+      <select id="sim-scenario"></select>
+    </label>
+    <label class="inline"><input type="checkbox" id="sim-beam" checked>Thru-beam Z thông suốt</label>
+    <label class="inline"><input type="checkbox" id="sim-uncal">Ép chưa hiệu chuẩn</label>
+    <button type="button" onclick="runSelectedScenario()">Chạy 1 kịch bản</button>
+    <button type="button" class="secondary" onclick="runAllScenarios()">Chạy toàn bộ Suite</button>
+    <button type="button" class="secondary" onclick="resetSimulator()">Reset PLC/DB</button>
+  </div>
+  <div id="sim-summary" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
+  <div id="sim-previews" class="sim-previews hidden">
+    <div class="preview-box"><div>Ảnh Trước (Before)</div><img id="img-before" alt="before preview"></div>
+    <div class="preview-box"><div>Ảnh Sau &amp; Trạng thái từng hốc (After)</div><img id="img-after" alt="after preview"></div>
+  </div>
+  <table id="suite-table" class="hidden">
+    <thead><tr><th>Kịch bản</th><th>Nguồn</th><th>Verdict</th><th>PLC Quay</th><th>Total ms</th><th>Khớp kỳ vọng</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<main>
+  <section>
+    <h2>Tầng 1 — Hình học &amp; Giao dịch</h2>
+    <button type="button" class="secondary full" onclick="loadProfiles()">Tải danh sách Profile đã lưu</button>
+    <div id="profiles-box" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
+
+    <h3>Đối soát Khay Định Hình (SLOT_TRAY)</h3>
+    <form id="slot-form">
+      <div class="row">
+        <label>Transaction ID<input name="transaction_id" value="TX_UI_001" required></label>
+        <label>Tray ID<input name="tray_id" id="slot-tray-id" placeholder="TRAY_01" required></label>
+      </div>
+      <div class="row">
+        <label>Operator ID<input name="operator_id" value="OP_01" required></label>
+        <label>Chế độ<select name="mode"><option value="DECLARED">DECLARED</option><option value="AUTO_DETECT">AUTO_DETECT</option></select></label>
+      </div>
+      <div class="row">
+        <label>Borrow JSON<input name="borrow_pockets_json" value="[]"></label>
+        <label>Return JSON<input name="return_pockets_json" value="[]"></label>
+      </div>
+      <label>Ảnh Trước (before_image)<input type="file" name="before_image" accept="image/*" required></label>
+      <label>Ảnh Sau (after_image)<input type="file" name="after_image" accept="image/*" required></label>
+      <button type="submit" class="full">Chạy Đối Soát 3 Chiều</button>
+    </form>
+
+    <h3>Đối soát Ngăn Rời Cân Tải (BULK_BIN)</h3>
+    <form id="bulk-form">
+      <div class="row">
+        <label>TX ID<input name="transaction_id" value="BULK_UI_01" required></label>
+        <label>Tray ID<input name="tray_id" value="BIN_M8" required></label>
+      </div>
+      <div class="row">
+        <label>Cân trước (g)<input type="number" step="0.1" name="before_g" value="500"></label>
+        <label>Cân sau (g)<input type="number" step="0.1" name="after_g" value="460"></label>
+      </div>
+      <div class="row">
+        <label>Tare (g)<input type="number" step="0.1" name="tare_g" value="100"></label>
+        <label>Khối lượng/cái (g)<input type="number" step="0.1" name="unit_g" value="20"></label>
+      </div>
+      <div class="row">
+        <label>Delta khai báo<input type="number" name="requested_delta" value="-2"></label>
+        <label>Operator ID<input name="operator_id" value="OP_01"></label>
+      </div>
+      <button type="submit" class="secondary full">Đối Soát Load Cell</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Tầng 2 — Xác thực Vật liệu &amp; Telemetry</h2>
+    <div id="decision-badge" class="badge">Chưa có kết quả</div>
+    <table id="telemetry-table">
+      <thead><tr><th>Chỉ số</th><th>Giá trị</th></tr></thead>
+      <tbody><tr><td colspan="2">Chạy kịch bản hoặc gửi giao dịch để xem kết quả.</td></tr></tbody>
+    </table>
+    <h3>Chi tiết Quyết định (JSON gốc)</h3>
+    <pre id="decision-json">{}</pre>
+  </section>
+
+  <section>
+    <h2>Tầng 3 — Sổ cái 3 chiều, Quản đốc &amp; PLC</h2>
+    <div class="row">
+      <input id="ledger-tray-id" placeholder="Nhập Tray ID (vd SIM_APRILTAG_3P)">
+      <button type="button" class="secondary full" style="margin-top:4px;" onclick="loadLedger()">Xem Sổ Cái</button>
+    </div>
+    <div id="ledger-meta" style="margin-top:8px;font-size:12px;"></div>
+    <table id="pocket-table">
+      <thead><tr><th>Hốc</th><th>Trạng thái</th><th>Người giữ</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <table id="disc-table">
+      <thead><tr><th>ID</th><th>Loại</th><th>Trạng thái</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Quản đốc Giải tỏa Ngoại lệ</h3>
+    <form id="resolve-form">
+      <div class="row">
+        <label>Discrepancy ID<input type="number" name="discrepancy_id" required></label>
+        <label>Supervisor ID<input name="supervisor_id" value="SUP_01" required></label>
+      </div>
+      <label>Hành động
+        <select name="action">
+          <option value="KEEP_LEDGER_STATE">KEEP_LEDGER_STATE</option>
+          <option value="ACCEPT_OBSERVED_STATE">ACCEPT_OBSERVED_STATE</option>
+          <option value="MARK_LOST">MARK_LOST</option>
+        </select>
+      </label>
+      <label>Ghi chú kiểm tra<textarea name="note" rows="2" required></textarea></label>
+      <button type="submit" class="full">Xác nhận Giải tỏa</button>
+    </form>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function setBadge(el, text, cls) {
+  el.textContent = text;
+  el.className = "badge" + (cls ? " " + cls : "");
+}
+
+function updateHostAndPlc(host, plc) {
+  if (host) {
+    const extra = host.rpi_temp ? ` · ${host.rpi_temp}` : "";
+    setBadge($("host-badge"), `${host.machine} · RSS ${host.rss_mb} MB${extra}`, "ok");
+  }
+  if (plc) {
+    const rot = plc.authorized_rotation !== undefined ? plc.authorized_rotation : plc.carousel_rotation_allowed;
+    const text = `PLC N=${plc.nonce || 0} E=${plc.error_code || 0} ROT=${rot ? "ALLOW" : "BLOCK"}`;
+    setBadge($("plc-live-badge"), text, rot ? "ok" : "err");
+  }
+}
+
+async function checkHealth() {
+  try {
+    const r = await fetch("/api/v2/quantity/health");
+    const d = await r.json();
+    setBadge($("health-status"), d.status || "OK", r.ok ? "ok" : "err");
+  } catch (e) {
+    setBadge($("health-status"), "OFFLINE", "err");
+  }
+}
+
+async function loadSimStatus() {
+  try {
+    const r = await fetch("/api/v2/sim/status");
+    if (!r.ok) return;
+    const d = await r.json();
+    updateHostAndPlc(d.host, d.plc);
+    const sel = $("sim-scenario");
+    sel.innerHTML = (d.scenarios || []).map(s => {
+      const dis = s.available ? "" : " disabled";
+      const tag = s.data_source === "REAL_TEST1" ? "[REAL]" : "[SIM]";
+      return `<option value="${s.scenario_id}"${dis}>${tag} ${s.title}</option>`;
+    }).join("");
+    $("sim-summary").textContent = `Dữ liệu thật test1: ${d.real_test1_available ? "SẴN SÀNG" : "không có"} · ${(d.scenarios || []).length} kịch bản.`;
+  } catch (e) {
+    $("sim-summary").textContent = "Simulator API chưa sẵn sàng.";
+  }
+}
+
+async function loadProfiles() {
+  const r = await fetch("/api/v2/quantity/profiles");
+  const d = await r.json();
+  const list = d.profiles || [];
+  $("profiles-box").textContent = list.length
+    ? list.map(p => `${p.tray_id} (${p.pocket_count} hốc, ${p.calibration_status})`).join(" | ")
+    : "Chưa có profile nào được lưu trong VISION_V2_PROFILES_DIR.";
+}
+
+function renderDecision(decision, telemetry, plcReport) {
+  const st = decision.status || "UNKNOWN";
+  const cls = st === "PASS" ? "ok" : (st === "REVIEW_REQUIRED" ? "warn" : "err");
+  setBadge($("decision-badge"), st, cls);
+  const rows = [
+    ["door_close_allowed", String(decision.door_close_allowed)],
+    ["carousel_rotation_allowed", String(decision.carousel_rotation_allowed)],
+    ["ledger_committed", String(decision.ledger_committed)],
+    ["observed_borrowed", (decision.observed_borrowed || []).join(", ") || "-"],
+    ["observed_returned", (decision.observed_returned || []).join(", ") || "-"],
+    ["spoof_pockets", (decision.spoof_pockets || []).join(", ") || "-"],
+    ["undeclared_swaps", (decision.undeclared_swaps || []).join(", ") || "-"],
+    ["pre_open_discrepancies", (decision.pre_open_discrepancies || []).join(", ") || "-"],
+  ];
+  if (plcReport) {
+    rows.push(["plc.authorized_rotation", String(plcReport.authorized_rotation)]);
+    rows.push(["plc.state / err / nonce", `${plcReport.state} / ${plcReport.error_code} / #${plcReport.nonce}`]);
+    rows.push(["plc.reasons", (plcReport.reasons || []).join(", ") || "-"]);
+  }
+  if (telemetry) {
+    rows.push(["localization_method", telemetry.localization_method || "-"]);
+    rows.push(["calibration_status", telemetry.calibration_status || "-"]);
+    rows.push(["material_verified_pockets", (telemetry.material_verified_pockets || []).join(", ") || "(skipped)"]);
+    rows.push(["total_ms", telemetry.total_ms !== undefined ? telemetry.total_ms.toFixed(2) + " ms" : "-"]);
+    rows.push(["anti_swap_diff_ms", telemetry.anti_swap_diff_ms !== undefined ? telemetry.anti_swap_diff_ms.toFixed(2) + " ms" : "-"]);
+    rows.push(["material_verify_ms", telemetry.material_verify_ms !== undefined ? telemetry.material_verify_ms.toFixed(2) + " ms" : "-"]);
+  }
+  $("telemetry-table").querySelector("tbody").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+  $("decision-json").textContent = JSON.stringify({ decision, plc_report: plcReport, telemetry }, null, 2);
+}
+
+async function runSelectedScenario() {
+  const sid = $("sim-scenario").value;
+  if (!sid) return;
+  $("sim-summary").textContent = `Đang chạy kịch bản ${sid}...`;
+  const r = await fetch(`/api/v2/sim/run/${encodeURIComponent(sid)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      thru_beam_clear: $("sim-beam").checked,
+      force_uncalibrated: $("sim-uncal").checked,
+      include_images: true,
+    }),
+  });
+  const d = await r.json();
+  if (!r.ok) { $("sim-summary").textContent = d.detail || ("HTTP " + r.status); return; }
+  updateHostAndPlc(d.host_telemetry, d.plc_report);
+  renderDecision(d.decision, d.telemetry, d.plc_report);
+  $("sim-summary").textContent = `${d.title} · Kỳ vọng: ${d.expected_status} · Thực tế: ${d.decision.status} · ${d.matched_expectation ? "KHỚP" : "LỆCH"} · ${d.telemetry.total_ms.toFixed(1)} ms`;
+  if (d.before_preview && d.after_preview) {
+    $("img-before").src = d.before_preview;
+    $("img-after").src = d.after_preview;
+    $("sim-previews").classList.remove("hidden");
+  }
+  $("suite-table").classList.add("hidden");
+}
+
+async function runAllScenarios() {
+  $("sim-summary").textContent = "Đang chạy toàn bộ suite giả lập...";
+  const r = await fetch("/api/v2/sim/run-all", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ include_images: false }),
+  });
+  const d = await r.json();
+  updateHostAndPlc(d.host_telemetry, null);
+  $("sim-summary").textContent = `Suite: ${d.passed_expectations}/${d.total} khớp kỳ vọng · p50=${d.p50_total_ms} ms · p95=${d.p95_total_ms} ms · RSS=${d.host_telemetry.rss_mb} MB`;
+  $("suite-table").querySelector("tbody").innerHTML = (d.results || []).map(x =>
+    `<tr><td>${x.scenario_id}</td><td>${x.data_source}</td><td>${x.decision.status}</td><td>${x.plc_report.authorized_rotation ? "ALLOW" : "BLOCK"}</td><td>${x.telemetry.total_ms.toFixed(1)}</td><td>${x.matched_expectation ? "OK" : "FAIL"}</td></tr>`
+  ).join("");
+  $("suite-table").classList.remove("hidden");
+}
+
+async function resetSimulator() {
+  const r = await fetch("/api/v2/sim/reset", { method: "POST" });
+  const d = await r.json();
+  updateHostAndPlc(null, d.plc);
+  $("sim-summary").textContent = "Đã reset sổ cái mô phỏng và PLC ảo.";
+}
+
+async function loadLedger() {
+  const id = $("ledger-tray-id").value.trim() || $("slot-tray-id").value.trim();
+  if (!id) return;
+  const r = await fetch("/api/v2/quantity/ledger/" + encodeURIComponent(id));
+  if (!r.ok) { $("ledger-meta").textContent = "Không tìm thấy khay: " + id; return; }
+  const d = await r.json();
+  $("ledger-meta").textContent = `Khay: ${d.tray_id} · Mode: ${d.storage_mode} · Sai lệch mở: ${d.open_discrepancy_count}`;
+  $("pocket-table").querySelector("tbody").innerHTML = (d.pockets || [])
+    .map(p => `<tr><td>${p.pocket_id}</td><td>${p.state}</td><td>${p.holder_operator_id || "-"}</td></tr>`).join("");
+  $("disc-table").querySelector("tbody").innerHTML = (d.discrepancies || [])
+    .map(x => `<tr><td>${x.discrepancy_id}</td><td>${x.status}</td><td>${x.resolved ? "Đã giải tỏa" : "Mở"}</td></tr>`).join("");
+}
+
+$("slot-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const r = await fetch("/api/v2/quantity/reconcile-slot", { method: "POST", body: fd });
+  const d = await r.json();
+  if (!r.ok) { $("decision-json").textContent = JSON.stringify(d, null, 2); setBadge($("decision-badge"), "HTTP " + r.status, "err"); return; }
+  renderDecision(d.decision, d.telemetry, null);
+  $("ledger-tray-id").value = fd.get("tray_id");
+  loadLedger();
+});
+
+$("bulk-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const payload = {
+    transaction_id: f.get("transaction_id"),
+    tray_id: f.get("tray_id"),
+    operator_id: f.get("operator_id"),
+    requested_delta: Number(f.get("requested_delta")),
+    before_reading: { weight_grams: Number(f.get("before_g")), tare_grams: Number(f.get("tare_g")), unit_weight_grams: Number(f.get("unit_g")) },
+    after_reading: { weight_grams: Number(f.get("after_g")), tare_grams: Number(f.get("tare_g")), unit_weight_grams: Number(f.get("unit_g")) },
+  };
+  const r = await fetch("/api/v2/quantity/reconcile-bulk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  const d = await r.json();
+  if (!r.ok) { $("decision-json").textContent = JSON.stringify(d, null, 2); setBadge($("decision-badge"), "HTTP " + r.status, "err"); return; }
+  renderDecision(d, null, null);
+});
+
+$("resolve-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const id = f.get("discrepancy_id");
+  const r = await fetch(`/api/v2/quantity/discrepancies/${encodeURIComponent(id)}/resolve`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ supervisor_id: f.get("supervisor_id"), action: f.get("action"), note: f.get("note"), override_pocket_states: {} }),
+  });
+  const d = await r.json();
+  $("decision-json").textContent = JSON.stringify(d, null, 2);
+  loadLedger();
+});
+
+checkHealth();
+loadProfiles();
+loadSimStatus();
+</script>
+</body>
+</html>

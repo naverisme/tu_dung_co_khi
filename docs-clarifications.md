@@ -17,5 +17,5 @@ File này nằm **ngang hàng với thư mục docs** (`docs-clarifications.md`)
 1. Bạn có thể điền trực tiếp vào cột **Phản hồi của người dùng** trong file này, hoặc trả lời trực tiếp trong khung chat với Agent theo cú pháp:  
    `Q-001: chọn A, bổ sung kính mica chống lóa` hoặc `Q-002: chọn A, dùng ArUco tag`.
 2. Sau khi phản hồi, chạy lệnh:  
-   `dca update D:\WORKSPACE\PROJECT\MY_PROJECT\source_tucokhi --output D:\WORKSPACE\PROJECT\MY_PROJECT\source_tucokhi\docs`
+   `dca update D:\WORKSPACE\PROJECT\MY_PROJECT\source_tucokhi --output D:\WORKSPACE\PROJECT\MY_PROJECT\TU_DUNG_CO_KHI\docs`
 3. DCA sẽ tự động phân giải logic, cập nhật đồng bộ toàn bộ 8 trụ cột kỹ nghệ và dọn dẹp các câu hỏi đã được giải quyết.
